@@ -1,0 +1,27 @@
+
+\thispagestyle{empty}
+\begin{center}
+{\color{navy}\rule{\linewidth}{1.2pt}}\\[10pt]
+{\LARGE\bfseries\color{navy} Q-Migrate: Dynamic Rescheduling for Quantum-Safe Data Migration under Joint Temporal and Operational Uncertainty\par}
+\vspace{6pt}{\color{navy}\rule{\linewidth}{0.5pt}}\\[14pt]
+{\Large\textbf{Samir Baladi}}\\[3pt]
+Interdisciplinary AI Researcher\\
+Ronin Institute / Rite of Renaissance\\
+ORCID: 0009-0003-8903-0029\\
+Contact: gitdeeper@gmail.com\\[10pt]
+\begin{tabular}{rl}
+\textbf{Project DOI:} & \href{https://doi.org/10.5281/zenodo.24949611}{10.5281/zenodo.24949611}\\
+\textbf{Version:} & 0.1.0\\
+\textbf{License:} & MIT (code) + CC BY 4.0 (documentation and paper)\\
+\end{tabular}
+\end{center}
+\vspace{6pt}
+\begin{center}\textbf{Abstract}\end{center}
+\begin{quote}\small\noindent
+Long-lived sensitive data must be migrated to quantum-safe protection before a cryptographically relevant quantum computer (CRQC) arrives, yet both the forecast of that arrival, $Z$, and the execution of the migration plan are uncertain. This paper presents Q-Migrate, a framework for rescheduling such a plan after a disturbing event. It comprises a state model that keeps the forecast as an absolute date, so that new information and time passage remain distinguishable; a static baseline that combines topological ordering with earliest-deadline-first (EDF) priority; a dynamic rescheduler that freezes running tasks as reservations and re-solves the pending and ready tasks with a reservation-aware sub-scheduler; and three stability metrics, $S_{\mathrm{order}}$, $S_{\mathrm{absolute}}$ and $D_{\mathrm{start}}$, reported separately from schedule quality. Five experiments were run on a 20-task reference dependency graph with a single event each, at a shared capacity of 3 units in four experiments and 2 units in one. At capacity 3, dynamic rescheduling was neutral across four event configurations (critical-path delay, non-critical delay, combined delay and forecast revision, and tight deadlines): both paths produced identical schedules. At capacity 2, rescheduling became active and produced a tradeoff. Cumulative pressure fell from 4752 to 4582 and cumulative violation from 3345 to 3023, but missed tasks rose from 6 to 7, with the makespan unchanged at 61 months. The additional miss, task F2, moved from the interval $[20,24]$ to $[45,49]$ because no window with two free units existed earlier. The paper does not claim that rescheduling improves performance in general, and the independent contribution of EDF to the observed tradeoff remains unisolated. The benchmark, including three documented measurement corrections, is reproducible.
+\end{quote}
+\vspace{2pt}\noindent\small\textbf{Keywords:} post-quantum migration; rescheduling; earliest deadline first; schedule stability; harvest now, decrypt later; resource-constrained scheduling.
+\normalsize
+\newpage
+\tableofcontents
+\newpage

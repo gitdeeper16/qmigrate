@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  qmigrate:
+    build: .
+    image: qmigrate:0.1.0
+    container_name: qmigrate
+    working_dir: /opt/qmigrate
+    command: pytest tests/ -v
+    environment:
+      - PYTHONPATH=/opt/qmigrate/src
+    volumes:
+      - ./results:/opt/qmigrate/results
+      - ./data:/opt/qmigrate/data

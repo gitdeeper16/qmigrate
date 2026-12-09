@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use Q-Migrate in your work, please cite it as below."
+title: "Q-Migrate: Dynamic Rescheduling for Quantum-Safe Data Migration under Joint Temporal and Operational Uncertainty"
+version: 0.1.0
+doi: 10.5281/zenodo.24949611
+url: https://doi.org/10.5281/zenodo.24949611
+repository-code: https://github.com/gitdeeper16/qmigrate
+license: MIT
+type: software
+keywords:
+  - quantum-safe migration
+  - dynamic rescheduling
+  - EDF scheduling
+  - schedule stability
+  - resource scarcity
+  - migration decision stability
+authors:
+  - family-names: Baladi
+    given-names: Samir
+    orcid: https://orcid.org/0009-0003-8903-0029
+    email: gitdeeper@gmail.com
+    affiliation: "Ronin Institute / Rite of Renaissance"
+abstract: >
+  Q-Migrate is a research framework for evaluating dynamic rescheduling
+  in quantum-safe data migration under joint temporal and operational
+  uncertainty. It provides a state model with two separate risk
+  indicators (safety-margin pressure and feasibility violation), a
+  static Topological + EDF baseline, a reservation-aware dynamic
+  rescheduler, and three stability metrics (S_order, S_absolute,
+  D_start). Empirical results: at CAPACITY=3, rescheduling is neutral
+  across four event configurations; at CAPACITY=2, it becomes active
+  but produces a tradeoff (lower cumulative pressure and violation,
+  one extra missed task, unchanged makespan).

@@ -1,0 +1,26 @@
+
+\usepackage{mathptmx}
+\usepackage[scaled=0.9]{helvet}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{1F2D5A}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{bg.png}}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Q-Migrate v0.1.0}
+\fancyhead[R]{\small\color{navy}Baladi (2026)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{\hbox to\headwidth{\color{navy}\leaders\hrule height \headrulewidth\hfill}}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.6em}{}
+\usepackage{booktabs,longtable,array}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}\usepackage{microtype}
+\setlength{\parskip}{4pt}\emergencystretch=3em
+\usepackage{setspace}\setstretch{1.05}
+\newcommand{\refitem}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par\vspace{2pt}}
+\AtBeginDocument{\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy}}
+\usepackage{textcomp}
