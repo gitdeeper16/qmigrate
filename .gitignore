@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+
+# Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Backups
+*.bak
+*.pre_*
+*.backup
+*.orig
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+.tmp_docs/
+.tmp/

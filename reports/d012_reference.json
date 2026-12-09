@@ -1,0 +1,31 @@
+{
+  "provenance": {
+    "source_experiment": "D-013",
+    "source_case": "capacity_2",
+    "derivation": "Values transcribed verbatim from reports/d013_multi_capacity.json (capacity_2), not from an independent D-012 run.",
+    "status": "DERIVED — NOT AN INDEPENDENT D-012 REFERENCE",
+    "usage_warning": "Do NOT use this file as standalone evidence that D-012 was reproduced. The D-012 match is an empirical finding of D-013, not a property of this file. Use only as a read-only numeric snapshot for future comparisons; the authoritative record of the match lives in reports/d013_frozen.md and the D-012 run log."
+  },
+  "capacity": 2,
+  "cases": {
+    "B": {
+      "policy": "EDF",
+      "scheduled_missed": 5,
+      "pressure": 4582,
+      "violation": 3023,
+      "start_times": {"F2": 45, "H2": 33, "J2": 37}
+    },
+    "C": {
+      "policy": "F2_first",
+      "scheduled_missed": 5,
+      "pressure": 4820,
+      "violation": 3309,
+      "start_times": {"F2": 33, "H2": 37, "J2": 41}
+    }
+  },
+  "deltas_C_minus_B": {
+    "scheduled_missed": 0,
+    "pressure": 238,
+    "violation": 286
+  }
+}

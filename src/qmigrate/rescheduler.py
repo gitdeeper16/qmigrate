@@ -67,6 +67,7 @@ def reschedule(
     state: SimulationState,
     graph: DependencyGraph,
     required_units: Dict[str, int],
+    priority_override: Optional[Dict[str, int]] = None,
 ) -> RescheduleResult:
     """Reschedule under the approved v0.1 policy.
 
@@ -161,6 +162,7 @@ def reschedule(
     sub_schedule = schedule_with_reservations(
         sub_state, sub_graph, required_units=sub_required,
         reservations=reservations,
+        priority_override=priority_override,
     )
 
     # schedule_with_reservations already returns absolute times (it starts
