@@ -1,0 +1,605 @@
+{
+  "test": "D-013",
+  "capacities": [
+    1,
+    2,
+    3
+  ],
+  "measurement": "simulate_execution with step=1.0 subdivisions (identical to D-012 _advance_subdivided). scheduled_missed via M_final = Z - end_time - Y < 0 over sched.tasks only. first_window NOT emitted.",
+  "results": {
+    "capacity_1": {
+      "capacity": 1,
+      "special_case": true,
+      "scenario_task_count": 20,
+      "structurally_infeasible": [
+        "B2",
+        "D1",
+        "F2",
+        "H2"
+      ],
+      "dependency_blocked": {
+        "J2": "unsatisfiable predecessors: ['H2']"
+      },
+      "schedulable_task_count": 15,
+      "schedulable_ids": [
+        "E1",
+        "G1",
+        "E2",
+        "B1",
+        "G2",
+        "C1",
+        "A1",
+        "I2",
+        "J1",
+        "D2",
+        "C2",
+        "F1",
+        "I1",
+        "H1",
+        "A2"
+      ],
+      "cases": {
+        "A": {
+          "policy": "no_reschedule",
+          "makespan": 62.0,
+          "scheduled_missed": 5,
+          "scheduled_missed_ids": [
+            "C2",
+            "G1",
+            "I1",
+            "I2",
+            "J1"
+          ],
+          "pressure": 1471.0,
+          "violation": 683.0,
+          "start_times": {
+            "C1": 30.0,
+            "J1": 0.0,
+            "I1": 3.0,
+            "G2": 5.0,
+            "H1": 8.0,
+            "I2": 13.0,
+            "E2": 19.0,
+            "D2": 25.0,
+            "F1": 28.0,
+            "A2": 45.0,
+            "A1": 51.0,
+            "B1": 55.0,
+            "C2": 58.0,
+            "E1": 36.0,
+            "G1": 41.0
+          },
+          "end_times": {
+            "C1": 36.0,
+            "J1": 3.0,
+            "I1": 5.0,
+            "G2": 8.0,
+            "H1": 13.0,
+            "I2": 19.0,
+            "E2": 25.0,
+            "D2": 28.0,
+            "F1": 30.0,
+            "A2": 51.0,
+            "A1": 55.0,
+            "B1": 58.0,
+            "C2": 62.0,
+            "E1": 41.0,
+            "G1": 49.0
+          }
+        },
+        "B": {
+          "policy": "EDF",
+          "makespan": 66.0,
+          "scheduled_missed": 3,
+          "scheduled_missed_ids": [
+            "C2",
+            "G1",
+            "I2"
+          ],
+          "pressure": 1556.0,
+          "violation": 713.0,
+          "start_times": {
+            "H1": 10.0,
+            "I2": 13.0,
+            "E2": 19.0,
+            "D2": 25.0,
+            "F1": 28.0,
+            "C1": 30.0,
+            "E1": 36.0,
+            "G1": 41.0,
+            "A2": 49.0,
+            "A1": 55.0,
+            "B1": 59.0,
+            "C2": 62.0
+          },
+          "end_times": {
+            "H1": 13.0,
+            "I2": 19.0,
+            "E2": 25.0,
+            "D2": 28.0,
+            "F1": 30.0,
+            "C1": 36.0,
+            "E1": 41.0,
+            "G1": 49.0,
+            "A2": 55.0,
+            "A1": 59.0,
+            "B1": 62.0,
+            "C2": 66.0
+          }
+        },
+        "C": {
+          "policy": "F2_first",
+          "makespan": 66.0,
+          "scheduled_missed": 3,
+          "scheduled_missed_ids": [
+            "C2",
+            "G1",
+            "I2"
+          ],
+          "pressure": 1556.0,
+          "violation": 713.0,
+          "start_times": {
+            "H1": 10.0,
+            "I2": 13.0,
+            "E2": 19.0,
+            "D2": 25.0,
+            "F1": 28.0,
+            "C1": 30.0,
+            "E1": 36.0,
+            "G1": 41.0,
+            "A2": 49.0,
+            "A1": 55.0,
+            "B1": 59.0,
+            "C2": 62.0
+          },
+          "end_times": {
+            "H1": 13.0,
+            "I2": 19.0,
+            "E2": 25.0,
+            "D2": 28.0,
+            "F1": 30.0,
+            "C1": 36.0,
+            "E1": 41.0,
+            "G1": 49.0,
+            "A2": 55.0,
+            "A1": 59.0,
+            "B1": 62.0,
+            "C2": 66.0
+          }
+        }
+      },
+      "errors": [],
+      "comparison": {
+        "scheduled_missed_B": 3,
+        "scheduled_missed_C": 3,
+        "delta_scheduled_missed_C_minus_B": 0,
+        "pressure_B": 1556.0,
+        "pressure_C": 1556.0,
+        "delta_pressure_C_minus_B": 0.0,
+        "violation_B": 713.0,
+        "violation_C": 713.0,
+        "delta_violation_C_minus_B": 0.0
+      },
+      "start_times": {}
+    },
+    "capacity_2": {
+      "capacity": 2,
+      "special_case": false,
+      "scenario_task_count": 20,
+      "structurally_infeasible": [],
+      "dependency_blocked": {},
+      "schedulable_task_count": 20,
+      "schedulable_ids": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "D1",
+        "D2",
+        "E1",
+        "E2",
+        "F1",
+        "F2",
+        "G1",
+        "G2",
+        "H1",
+        "H2",
+        "I1",
+        "I2",
+        "J1",
+        "J2"
+      ],
+      "cases": {
+        "A": {
+          "policy": "no_reschedule",
+          "makespan": 57.0,
+          "scheduled_missed": 6,
+          "scheduled_missed_ids": [
+            "G1",
+            "H2",
+            "I1",
+            "I2",
+            "J1",
+            "J2"
+          ],
+          "pressure": 4784.0,
+          "violation": 3225.0,
+          "start_times": {
+            "C1": 14.0,
+            "I1": 0.0,
+            "J1": 0.0,
+            "G2": 2.0,
+            "E2": 3.0,
+            "H1": 5.0,
+            "D2": 9.0,
+            "I2": 10.0,
+            "F1": 12.0,
+            "A2": 20.0,
+            "A1": 26.0,
+            "B1": 30.0,
+            "C2": 37.0,
+            "D1": 45.0,
+            "B2": 52.0,
+            "E1": 20.0,
+            "G1": 25.0,
+            "H2": 33.0,
+            "J2": 37.0
+          },
+          "end_times": {
+            "C1": 20.0,
+            "I1": 2.0,
+            "J1": 3.0,
+            "G2": 5.0,
+            "E2": 9.0,
+            "H1": 10.0,
+            "D2": 12.0,
+            "I2": 16.0,
+            "F1": 14.0,
+            "A2": 26.0,
+            "A1": 30.0,
+            "B1": 33.0,
+            "C2": 41.0,
+            "D1": 52.0,
+            "B2": 57.0,
+            "E1": 25.0,
+            "G1": 33.0,
+            "H2": 37.0,
+            "J2": 45.0
+          }
+        },
+        "B": {
+          "policy": "EDF",
+          "makespan": 61.0,
+          "scheduled_missed": 5,
+          "scheduled_missed_ids": [
+            "F2",
+            "G1",
+            "H2",
+            "I2",
+            "J2"
+          ],
+          "pressure": 4582.0,
+          "violation": 3023.0,
+          "start_times": {
+            "D2": 10.0,
+            "I2": 10.0,
+            "F1": 12.0,
+            "C1": 14.0,
+            "A2": 16.0,
+            "E1": 20.0,
+            "A1": 22.0,
+            "G1": 25.0,
+            "B1": 26.0,
+            "C2": 29.0,
+            "H2": 33.0,
+            "J2": 37.0,
+            "F2": 45.0,
+            "D1": 49.0,
+            "B2": 56.0
+          },
+          "end_times": {
+            "D2": 12.0,
+            "I2": 16.0,
+            "F1": 14.0,
+            "C1": 20.0,
+            "A2": 22.0,
+            "E1": 25.0,
+            "A1": 26.0,
+            "G1": 33.0,
+            "B1": 29.0,
+            "C2": 33.0,
+            "H2": 37.0,
+            "J2": 45.0,
+            "F2": 49.0,
+            "D1": 56.0,
+            "B2": 61.0
+          }
+        },
+        "C": {
+          "policy": "F2_first",
+          "makespan": 61.0,
+          "scheduled_missed": 5,
+          "scheduled_missed_ids": [
+            "F2",
+            "G1",
+            "H2",
+            "I2",
+            "J2"
+          ],
+          "pressure": 4820.0,
+          "violation": 3309.0,
+          "start_times": {
+            "D2": 10.0,
+            "I2": 10.0,
+            "F1": 12.0,
+            "C1": 14.0,
+            "A2": 16.0,
+            "E1": 20.0,
+            "A1": 22.0,
+            "G1": 25.0,
+            "B1": 26.0,
+            "C2": 29.0,
+            "F2": 33.0,
+            "H2": 37.0,
+            "J2": 41.0,
+            "D1": 49.0,
+            "B2": 56.0
+          },
+          "end_times": {
+            "D2": 12.0,
+            "I2": 16.0,
+            "F1": 14.0,
+            "C1": 20.0,
+            "A2": 22.0,
+            "E1": 25.0,
+            "A1": 26.0,
+            "G1": 33.0,
+            "B1": 29.0,
+            "C2": 33.0,
+            "F2": 37.0,
+            "H2": 41.0,
+            "J2": 49.0,
+            "D1": 56.0,
+            "B2": 61.0
+          }
+        }
+      },
+      "errors": [],
+      "comparison": {
+        "scheduled_missed_B": 5,
+        "scheduled_missed_C": 5,
+        "delta_scheduled_missed_C_minus_B": 0,
+        "pressure_B": 4582.0,
+        "pressure_C": 4820.0,
+        "delta_pressure_C_minus_B": 238.0,
+        "violation_B": 3023.0,
+        "violation_C": 3309.0,
+        "delta_violation_C_minus_B": 286.0
+      },
+      "start_times": {
+        "H2": {
+          "A": 33.0,
+          "B": 33.0,
+          "C": 37.0
+        },
+        "J2": {
+          "A": 37.0,
+          "B": 37.0,
+          "C": 41.0
+        },
+        "F2": {
+          "B": 45.0,
+          "C": 33.0
+        }
+      }
+    },
+    "capacity_3": {
+      "capacity": 3,
+      "special_case": false,
+      "scenario_task_count": 20,
+      "structurally_infeasible": [],
+      "dependency_blocked": {},
+      "schedulable_task_count": 20,
+      "schedulable_ids": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "D1",
+        "D2",
+        "E1",
+        "E2",
+        "F1",
+        "F2",
+        "G1",
+        "G2",
+        "H1",
+        "H2",
+        "I1",
+        "I2",
+        "J1",
+        "J2"
+      ],
+      "cases": {
+        "A": {
+          "policy": "no_reschedule",
+          "makespan": 43.0,
+          "scheduled_missed": 6,
+          "scheduled_missed_ids": [
+            "G1",
+            "H2",
+            "I1",
+            "I2",
+            "J1",
+            "J2"
+          ],
+          "pressure": 3478.0,
+          "violation": 2518.0,
+          "start_times": {
+            "C1": 12.0,
+            "G2": 0.0,
+            "I1": 0.0,
+            "J1": 0.0,
+            "E2": 2.0,
+            "D2": 3.0,
+            "H1": 3.0,
+            "F1": 6.0,
+            "F2": 8.0,
+            "I2": 8.0,
+            "A2": 12.0,
+            "A1": 14.0,
+            "D1": 18.0,
+            "B2": 25.0,
+            "B1": 27.0,
+            "C2": 30.0,
+            "E1": 18.0,
+            "G1": 23.0,
+            "H2": 31.0,
+            "J2": 35.0
+          },
+          "end_times": {
+            "C1": 18.0,
+            "G2": 3.0,
+            "I1": 2.0,
+            "J1": 3.0,
+            "E2": 8.0,
+            "D2": 6.0,
+            "H1": 8.0,
+            "F1": 8.0,
+            "F2": 12.0,
+            "I2": 14.0,
+            "A2": 18.0,
+            "A1": 18.0,
+            "D1": 25.0,
+            "B2": 30.0,
+            "B1": 30.0,
+            "C2": 34.0,
+            "E1": 23.0,
+            "G1": 31.0,
+            "H2": 35.0,
+            "J2": 43.0
+          }
+        },
+        "B": {
+          "policy": "EDF",
+          "makespan": 43.0,
+          "scheduled_missed": 4,
+          "scheduled_missed_ids": [
+            "G1",
+            "H2",
+            "I2",
+            "J2"
+          ],
+          "pressure": 3478.0,
+          "violation": 2518.0,
+          "start_times": {
+            "F2": 10.0,
+            "I2": 10.0,
+            "C1": 12.0,
+            "A2": 12.0,
+            "A1": 14.0,
+            "E1": 18.0,
+            "D1": 18.0,
+            "G1": 23.0,
+            "B2": 25.0,
+            "B1": 30.0,
+            "H2": 31.0,
+            "C2": 33.0,
+            "J2": 35.0
+          },
+          "end_times": {
+            "F2": 12.0,
+            "I2": 14.0,
+            "C1": 18.0,
+            "A2": 18.0,
+            "A1": 18.0,
+            "E1": 23.0,
+            "D1": 25.0,
+            "G1": 31.0,
+            "B2": 30.0,
+            "B1": 33.0,
+            "H2": 35.0,
+            "C2": 37.0,
+            "J2": 43.0
+          }
+        },
+        "C": {
+          "policy": "F2_first",
+          "makespan": 43.0,
+          "scheduled_missed": 4,
+          "scheduled_missed_ids": [
+            "G1",
+            "H2",
+            "I2",
+            "J2"
+          ],
+          "pressure": 3478.0,
+          "violation": 2518.0,
+          "start_times": {
+            "F2": 10.0,
+            "I2": 10.0,
+            "C1": 12.0,
+            "A2": 12.0,
+            "A1": 14.0,
+            "E1": 18.0,
+            "D1": 18.0,
+            "G1": 23.0,
+            "B2": 25.0,
+            "B1": 30.0,
+            "H2": 31.0,
+            "C2": 33.0,
+            "J2": 35.0
+          },
+          "end_times": {
+            "F2": 12.0,
+            "I2": 14.0,
+            "C1": 18.0,
+            "A2": 18.0,
+            "A1": 18.0,
+            "E1": 23.0,
+            "D1": 25.0,
+            "G1": 31.0,
+            "B2": 30.0,
+            "B1": 33.0,
+            "H2": 35.0,
+            "C2": 37.0,
+            "J2": 43.0
+          }
+        }
+      },
+      "errors": [],
+      "comparison": {
+        "scheduled_missed_B": 4,
+        "scheduled_missed_C": 4,
+        "delta_scheduled_missed_C_minus_B": 0,
+        "pressure_B": 3478.0,
+        "pressure_C": 3478.0,
+        "delta_pressure_C_minus_B": 0.0,
+        "violation_B": 2518.0,
+        "violation_C": 2518.0,
+        "delta_violation_C_minus_B": 0.0
+      },
+      "start_times": {
+        "F2": {
+          "A": 8.0,
+          "B": 10.0,
+          "C": 10.0
+        },
+        "H2": {
+          "A": 31.0,
+          "B": 31.0,
+          "C": 31.0
+        },
+        "J2": {
+          "A": 35.0,
+          "B": 35.0,
+          "C": 35.0
+        }
+      }
+    }
+  }
+}

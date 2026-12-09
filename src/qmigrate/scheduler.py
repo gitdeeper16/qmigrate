@@ -204,6 +204,7 @@ def schedule_with_reservations(
     graph: DependencyGraph,
     required_units: Dict[str, int],
     reservations: Dict[str, Tuple[float, float, int]],
+    priority_override: Optional[Dict[str, int]] = None,
 ) -> Schedule:
     """Schedule tasks in `state` while honoring pre-existing reservations.
 
@@ -315,7 +316,12 @@ def schedule_with_reservations(
 
         # 1) Try to start READY tasks (EDF order) at current_time
         ready = graph.ready_tasks(completed) & pending
-        ready_sorted = sorted(ready, key=lambda tid: (deadlines[tid], tid))
+        def _scheduling_key(tid: str):
+            if priority_override and tid in priority_override:
+                return (0, priority_override[tid], deadlines[tid], tid)
+            return (1, deadlines[tid], tid)
+
+        ready_sorted = sorted(ready, key=_scheduling_key)
 
         started_any = False
         for tid in ready_sorted:

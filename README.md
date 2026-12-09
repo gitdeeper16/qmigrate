@@ -16,7 +16,7 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
-[![Status](https://img.shields.io/badge/Status-Research%20Draft%20v0.1.0-orange)](CHANGELOG.md)
+[![Status](https://img.shields.io/badge/Status-v0.1.0%20%2B%20v0.2.0%20scope%20closed-orange)](CHANGELOG.md)
 
 [Paper (PDF)](docs/manuscript/Q-Migrate_Research_Paper_v0.1.0.pdf) ·
 [Paper (Markdown)](docs/manuscript/Q-Migrate_Research_Paper_v0.1.0.md) ·
@@ -37,9 +37,19 @@
 > [!IMPORTANT]
 > **Status (v0.1.0):** the paper, code, figures and decision log are published, with **40 automated tests passing**.
 >
-> **What does not exist yet:** experiments at larger DAG sizes (100+ tasks), multiple simultaneous events, threshold-based reschedule triggers, and interruption of running tasks. All are deferred to a later version.
+> **What exists beyond v0.1.0 (v0.2.0 experimental scope, CLOSED):**
+> D-012 (F2-first priority), D-013 (multi-capacity CAP ∈ {1,2,3}),
+> D-015 (event-gated threshold rescheduling), D-016 (100-task scalability).
+> See [reports/README.md](reports/README.md) for scope, results, and limits.
 >
-> The conclusions on dynamic rescheduling under joint uncertainty are stated in the paper and apply only to the tested 20-task reference DAG.
+> **What does not exist yet:** multiple simultaneous events per experiment,
+> interruption of running tasks, DAG size sweeps beyond 100, and
+> priority-override at 100 tasks. These are open research opportunities,
+> not commitments.
+>
+> The v0.1.0 conclusions apply to the 20-task reference DAG. The v0.2.0
+> findings are in reports/ and do not generalize beyond their stated
+> scenarios.
 
 ## Contents
 
@@ -52,6 +62,7 @@
 - [Figures](#figures)
 - [Methodological choices](#methodological-choices)
 - [Experimental programme](#experimental-programme)
+- [Experiments](#experiments)
 - [Installation](#installation)
 - [Quickstart](#quickstart)
 - [Repository structure](#repository-structure)
@@ -111,12 +122,16 @@ The framework is defined by five decisions, recorded in [`docs/decisions/log.md`
 
 **Out of scope**
 
-- Larger DAGs (100+ tasks).
 - Multiple simultaneous events per experiment.
-- Threshold-based reschedule triggers.
 - Interruption of running tasks.
+- DAG sizes beyond 100 tasks (only 20 and 100 are tested).
+- Priority override at 100-task scale (D-017 is not a v0.2.0 priority).
 - Production deployment.
 - A new EDF variant.
+
+Note: D-013 (CAP ∈ {1,2,3}) and D-016 (100-task scalability) were
+inside v0.2.0 scope and are closed. D-015 tested a threshold trigger;
+see reports/README.md.
 
 ## What is measured vs. what is claimed
 
@@ -261,6 +276,19 @@ All figures are stored in `figures/`.
 | **D-009** | C1 delay, Y ×2, C = 3 | 20 tasks | ✅ Executed |
 | **D-010** | C1 delay, Y ×2, C = 2 | 20 tasks | ✅ Executed |
 
+### v0.2.0 experimental series (CLOSED)
+
+| Experiment | Focus | Scenario | Status |
+|:-:|---|---|:-:|
+| **D-012** | EDF vs F2-first priority @ CAP=2 | 20 tasks, Y×2, C1+4@t=10 | ✅ CLOSED |
+| **D-013** | Multi-capacity sweep CAP ∈ {1,2,3} | same DAG, same event | ✅ CLOSED |
+| **D-015** | Event-gated threshold rescheduling | same DAG, same event, M_safe=12 | ✅ CLOSED (null timing advantage) |
+| **D-016** | 100-task scalability | seed=20261209, CAP=3, T050+4@t=10 | ✅ CLOSED |
+
+See [reports/README.md](reports/README.md) for per-experiment
+results, frozen files, and generalization limits.
+
+
 **Reproducibility snapshot**
 
 | Check | Result |
@@ -348,9 +376,10 @@ Q-Migrate/
 │   ├── decisions/
 │   │   ├── log.md               # D-001 ... D-011
 │   │   └── summary_v0.1.md
-│   └── manuscript/
-│       ├── Q-Migrate_Research_Paper_v0.1.0.md
-│       └── Q-Migrate_Research_Paper_v0.1.0.pdf
+│   ├── manuscript/
+│   │   ├── Q-Migrate_Research_Paper_v0.1.0.md
+│   │   └── Q-Migrate_Research_Paper_v0.1.0.pdf
+│   └── v0.2.0_scope_closure.md      # v0.2.0 scope closure record
 │
 ├── figures/
 │   ├── Figure_01_System_Model.png
@@ -360,6 +389,17 @@ Q-Migrate/
 │   ├── Figure_05_Resource_Trace_D010.png
 │   ├── Figure_06_Cross_Experiment.png
 │   └── Figure_07_Critical_Path.png
+│
+├── reports/
+│   ├── README.md                    # index D-012..D-016
+│   ├── d012_reference.json          # DERIVED from D-013 (see provenance)
+│   ├── d013_frozen.md
+│   ├── d013_multi_capacity.json
+│   ├── d015_frozen.md
+│   ├── d015_threshold_rescheduling.json
+│   ├── d015_v2_D2_static.json       # diagnostic only
+│   ├── d016_frozen.md
+│   └── d016_scalability_100.json
 │
 ├── src/qmigrate/
 │   ├── __init__.py
@@ -379,7 +419,12 @@ Q-Migrate/
 │   ├── trace_i2.py
 │   ├── trace_resources_d010.py
 │   ├── check_indicator_distribution.py
-│   └── show_schedule_20.py
+│   ├── show_schedule_20.py
+│   ├── run_d012_f2_first.py
+│   ├── run_d013_multi_capacity.py
+│   ├── run_d015_threshold_rescheduling.py
+│   ├── trace_d015_t0.py
+│   └── run_d016_scalability_100.py
 │
 └── tests/
     ├── test_state_model.py      # 6 tests
@@ -407,6 +452,10 @@ This is a research framework with executed experiments and a paper. It is not a 
 | D-008 | ✅ Executed |
 | D-009 | ✅ Executed |
 | D-010 | ✅ Executed |
+| D-012 | ✅ Executed (CLOSED) |
+| D-013 | ✅ Executed (CLOSED) |
+| D-015 | ✅ Executed (CLOSED) |
+| D-016 | ✅ Executed (CLOSED) |
 | Automated tests | ✅ 40 / 40 passed |
 | Figures 1 to 7 | ✅ Generated |
 | Paper (PDF + Markdown) | ✅ Published |
@@ -420,8 +469,9 @@ pytest tests/ -q
 ## What this repository does not claim
 
 - ✖ That real-world validation has been done.
-- ✖ That experiments at larger DAG sizes (100+ tasks) have been run.
-- ✖ That multiple simultaneous events have been tested.
+- ✖ That DAG sizes beyond 100 tasks have been tested (only 20 and 100 are tested).
+- ✖ That multi-event chains have been tested.
+- ✖ That priority override has been tested at 100-task scale.
 - ✖ That a new EDF variant or scheduling algorithm is proposed.
 - ✖ A CRQC date forecast (`Z` is a scenario parameter).
 - ✖ Production deployment or operational readiness.
@@ -435,7 +485,7 @@ pytest tests/ -q
 | T2 | Single event per experiment | One event at t = 10 per run. |
 | T3 | Resource requirements | Restricted to {1, 2}. |
 | T4 | EDF contribution to the D-010 trade-off | Not isolated. |
-| T5 | No threshold-based trigger | Full re-solve only. |
+| T5 | Threshold trigger tested only once (D-015) | Crossing coincided with the event; no timing advantage observed. Generalization not claimed. |
 | T6 | No interruption of running tasks | Running tasks are frozen only. |
 | T7 | `Y`, `X`, `Z` ranges | Restricted to the tested ranges. |
 
@@ -515,6 +565,23 @@ OSF preregistration: <https://doi.org/10.17605/OSF.IO/65TJU>
 | Email | gitdeeper@gmail.com |
 | ORCID | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) |
 | Mirrors | [GitHub](https://github.com/gitdeeper16/qmigrate) · [GitLab](https://gitlab.com/gitdeeper16/qmigrate) · [Gitea](https://gitea.com/gitdeeper16/qmigrate) · [Codeberg](https://codeberg.org/gitdeeper16/qmigrate) · [Bitbucket](https://bitbucket.org/gitdeeper16/qmigrate) |
+
+## Experiments — status snapshot
+
+The experimental series **D-012 .. D-016 is CLOSED**. For per-experiment
+scope, results, frozen files, and generalization limits, see
+[reports/README.md](reports/README.md).
+
+| Experiment | Status | Detail |
+|------------|--------|--------|
+| D-012 | CLOSED | [reports/README.md](reports/README.md#d-012) |
+| D-013 | CLOSED | [reports/README.md](reports/README.md#d-013) |
+| D-015 | CLOSED | [reports/README.md](reports/README.md#d-015) |
+| D-016 | CLOSED | [reports/README.md](reports/README.md#d-016) |
+
+No reopening of D-012..D-016. The open questions listed in
+[reports/README.md](reports/README.md) are independent research
+opportunities, not commitments.
 
 ## License
 

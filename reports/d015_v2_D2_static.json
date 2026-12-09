@@ -1,0 +1,169 @@
+{
+  "test": "D-015 v2",
+  "scenario": "D-010/D-012 (20 tasks, Y x2, C1 +4 at t=10)",
+  "capacity": 2,
+  "M_safe": 12.0,
+  "time_step": 1.0,
+  "threshold_definition": "RUNNING_ONLY",
+  "threshold_rule": "any(status==RUNNING and M_i(t) < M_safe)",
+  "reschedule_rule": "T' = max(t_cross, EVENT_T); if no crossing: no reschedule",
+  "falsification_criterion": "T must reduce BOTH pressure and violation vs A; otherwise no improvement is claimed.",
+  "results": {
+    "A": {
+      "policy": "A_no_reschedule",
+      "event_applied": true,
+      "event_applied_at": 10.0,
+      "makespan": 57.0,
+      "scheduled_missed": 6,
+      "scheduled_missed_ids": [
+        "G1",
+        "H2",
+        "I1",
+        "I2",
+        "J1",
+        "J2"
+      ],
+      "pressure": 4784.0,
+      "violation": 3225.0,
+      "start_times": {
+        "C1": 14.0,
+        "I1": 0.0,
+        "J1": 0.0,
+        "G2": 2.0,
+        "E2": 3.0,
+        "H1": 5.0,
+        "D2": 9.0,
+        "I2": 10.0,
+        "F1": 12.0,
+        "A2": 20.0,
+        "A1": 26.0,
+        "B1": 30.0,
+        "C2": 37.0,
+        "D1": 45.0,
+        "B2": 52.0,
+        "E1": 20.0,
+        "G1": 25.0,
+        "H2": 33.0,
+        "J2": 37.0
+      }
+    },
+    "B": {
+      "policy": "B_reschedule_at_event",
+      "event_applied": true,
+      "event_applied_at": 10.0,
+      "reschedule_time": 10.0,
+      "reschedule_performed": true,
+      "threshold_triggered": false,
+      "makespan": 61.0,
+      "scheduled_missed": 5,
+      "scheduled_missed_ids": [
+        "F2",
+        "G1",
+        "H2",
+        "I2",
+        "J2"
+      ],
+      "pressure": 4582.0,
+      "violation": 3023.0,
+      "start_times": {
+        "D2": 10.0,
+        "I2": 10.0,
+        "F1": 12.0,
+        "C1": 14.0,
+        "A2": 16.0,
+        "E1": 20.0,
+        "A1": 22.0,
+        "G1": 25.0,
+        "B1": 26.0,
+        "C2": 29.0,
+        "H2": 33.0,
+        "J2": 37.0,
+        "F2": 45.0,
+        "D1": 49.0,
+        "B2": 56.0
+      }
+    },
+    "T": {
+      "policy": "T_threshold_reschedule",
+      "threshold_definition": "RUNNING_ONLY",
+      "threshold_log": {
+        "threshold_definition": "RUNNING_ONLY",
+        "event_t": 10.0,
+        "c1_delay": 4.0,
+        "m_safe": 12.0,
+        "step": 1.0,
+        "horizon": 200.0,
+        "crossing_time": 0.0,
+        "triggering_tasks": [
+          "I1",
+          "J1"
+        ],
+        "event_applied": false,
+        "event_applied_at": null,
+        "checked_steps": 1
+      },
+      "crossing_time": 0.0,
+      "threshold_triggered": true,
+      "triggering_tasks": [
+        "I1",
+        "J1"
+      ],
+      "reschedule_time": 10.0,
+      "reschedule_performed": true,
+      "event_applied": true,
+      "event_applied_at": 10.0,
+      "state_at_reschedule": {
+        "t": 10.0,
+        "t_cross": 0.0,
+        "t_resched": 10.0,
+        "note": "t_cross < EVENT_T -> waiting for event; reschedule at EVENT_T (equivalent to B in timing)."
+      },
+      "makespan": 61.0,
+      "scheduled_missed": 5,
+      "scheduled_missed_ids": [
+        "F2",
+        "G1",
+        "H2",
+        "I2",
+        "J2"
+      ],
+      "pressure": 4582.0,
+      "violation": 3023.0,
+      "start_times": {
+        "D2": 10.0,
+        "I2": 10.0,
+        "F1": 12.0,
+        "C1": 14.0,
+        "A2": 16.0,
+        "E1": 20.0,
+        "A1": 22.0,
+        "G1": 25.0,
+        "B1": 26.0,
+        "C2": 29.0,
+        "H2": 33.0,
+        "J2": 37.0,
+        "F2": 45.0,
+        "D1": 49.0,
+        "B2": 56.0
+      }
+    }
+  },
+  "errors": [],
+  "comparison": {
+    "T_minus_A": {
+      "delta_pressure": -202.0,
+      "delta_violation": -202.0,
+      "delta_scheduled_missed": -1
+    },
+    "T_minus_B": {
+      "delta_pressure": 0.0,
+      "delta_violation": 0.0,
+      "delta_scheduled_missed": 0
+    },
+    "falsification": {
+      "both_below_A": true,
+      "interpretation": "If both_below_A is true, T improves BOTH indicators vs A; otherwise no improvement claim is made."
+    },
+    "same_operational_state_as_B": true
+  }
+}
