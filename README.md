@@ -564,6 +564,8 @@ OSF preregistration: <https://doi.org/10.17605/OSF.IO/65TJU>
 |---|---|
 | Email | gitdeeper@gmail.com |
 | ORCID | [0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) |
+| Website (primary) | [gitdeeper16.github.io/qmigrate](https://gitdeeper16.github.io/qmigrate/) |
+| Website (backup) | [qmigrate.netlify.app](https://qmigrate.netlify.app/) |
 | Mirrors | [GitHub](https://github.com/gitdeeper16/qmigrate) · [GitLab](https://gitlab.com/gitdeeper16/qmigrate) · [Gitea](https://gitea.com/gitdeeper16/qmigrate) · [Codeberg](https://codeberg.org/gitdeeper16/qmigrate) · [Bitbucket](https://bitbucket.org/gitdeeper16/qmigrate) |
 
 ## Experiments — status snapshot
