@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d2a">
+  <meta name="description" content="Q-Migrate studies dynamic rescheduling for quantum-safe data migration under joint temporal and operational uncertainty.">
+  <title>Q-Migrate — Does rescheduling help when the plan changes?</title>
+  <style>
+    :root {
+      --ink: #172d2b;
+      --deep: #102d2a;
+      --deep-2: #183b36;
+      --paper: #f3f1e8;
+      --card: #fffdf7;
+      --line: #d9dfd3;
+      --muted: #61736e;
+      --lime: #d8f26a;
+      --lime-deep: #a8c52d;
+      --coral: #f47d66;
+      --blue: #7594e8;
+      --gold: #e9c665;
+      --shadow: 0 22px 60px rgba(19, 45, 40, .11);
+      --radius: 22px;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    img { max-width: 100%; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(16,45,42,.96); color: #f8f8ee; border-bottom: 1px solid rgba(255,255,255,.11); backdrop-filter: blur(14px); }
+    .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: #fffdf7; text-decoration: none; font-size: 1.06rem; font-weight: 780; letter-spacing: -.045em; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px 11px 11px 4px; background: var(--lime); color: var(--deep); font: 800 .8rem ui-monospace, monospace; transform: rotate(-3deg); }
+    .brand-mark span { transform: rotate(3deg); }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: #c2d2c9; text-decoration: none; font-size: .82rem; font-weight: 600; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-links .nav-cta { padding: 9px 14px; border: 1px solid rgba(216,242,106,.52); border-radius: 999px; color: var(--lime); }
+
+    .hero { position: relative; overflow: hidden; padding: 67px 0 72px; color: #fbfbf1; background: var(--deep); }
+    .hero::before { content: ""; position: absolute; width: 680px; height: 680px; top: -370px; right: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(216,242,106,.14), transparent 68%); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; width: 500px; height: 500px; bottom: -385px; left: 24%; border-radius: 50%; background: radial-gradient(circle, rgba(117,148,232,.14), transparent 70%); pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 56px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0; color: var(--lime); text-transform: uppercase; letter-spacing: .16em; font-size: .67rem; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1 { max-width: 690px; margin: 19px 0 19px; font-size: clamp(3.1rem, 6.4vw, 6rem); line-height: .96; letter-spacing: -.085em; font-weight: 790; }
+    h1 em { color: var(--lime); font-style: normal; }
+    .hero-copy { max-width: 610px; margin: 0; color: #b9c9c0; font-size: 1.06rem; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 47px; padding: 0 17px; border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-size: .82rem; font-weight: 760; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--lime); color: var(--deep); }
+    .button-primary:hover { background: #e5fa91; }
+    .button-quiet { border-color: rgba(255,255,255,.2); color: #e1e9df; }
+    .button-quiet:hover { background: rgba(255,255,255,.07); }
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 29px; color: #91a69b; font-size: .69rem; }
+    .meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px rgba(244,125,102,.12); }
+    .meta-sep { width: 3px; height: 3px; border-radius: 50%; background: #71877c; }
+
+    .route-card { position: relative; padding: 23px; border: 1px solid rgba(255,255,255,.14); border-radius: 24px; background: linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025)); box-shadow: 0 25px 60px rgba(0,0,0,.16); transform: rotate(1deg); }
+    .route-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 17px; border-bottom: 1px solid rgba(255,255,255,.11); }
+    .route-card-head strong { display: block; color: #f8f8ee; font-size: .82rem; }
+    .route-card-head span { display: block; margin-top: 4px; color: #9bb0a4; font-size: .65rem; }
+    .live-tag { padding: 5px 8px; border: 1px solid rgba(216,242,106,.35); border-radius: 999px; color: var(--lime); font: 700 .56rem ui-monospace, monospace; letter-spacing: .06em; white-space: nowrap; }
+    .route-event { display: flex; align-items: center; gap: 10px; margin: 18px 0 14px; color: #dae4da; font-size: .67rem; }
+    .event-pill { padding: 5px 8px; border-radius: 7px; background: rgba(244,125,102,.15); color: #ffab96; font: 700 .62rem ui-monospace, monospace; }
+    .route-row { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 12px; margin-top: 11px; }
+    .route-label b { display: block; color: #f4f5e9; font-size: .7rem; }
+    .route-label small { display: block; margin-top: 2px; color: #91a69b; font-size: .57rem; }
+    .route-line { position: relative; min-height: 35px; display: flex; align-items: center; gap: 4px; padding: 0 2px; }
+    .route-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,255,255,.19); }
+    .task-block { position: relative; z-index: 1; height: 15px; border-radius: 4px; background: var(--lime); box-shadow: 0 3px 9px rgba(216,242,106,.12); }
+    .task-block.blue { background: #87a3f2; }
+    .task-block.coral { background: var(--coral); }
+    .task-block.muted { background: #637a70; }
+    .task-block.ghost { border: 1px dashed rgba(216,242,106,.75); background: transparent; }
+    .event-line { position: absolute; z-index: 2; top: -5px; bottom: -5px; left: 42%; width: 1px; background: var(--coral); }
+    .event-line::before { content: "EVENT"; position: absolute; top: -13px; left: 50%; color: #ff9c85; font: 700 .47rem ui-monospace, monospace; transform: translateX(-50%); }
+    .route-axis { display: flex; justify-content: space-between; margin: 9px 2px 0 104px; color: #82988d; font: .54rem ui-monospace, monospace; }
+    .route-caption { margin: 17px 0 0; color: #81968b; font-size: .58rem; }
+    .route-caption strong { color: #b9c9c0; font-weight: 650; }
+
+    .signal-band { position: relative; z-index: 2; background: var(--lime); color: var(--deep); }
+    .signal-grid { display: grid; grid-template-columns: repeat(4,1fr); align-items: stretch; }
+    .signal { display: flex; align-items: center; gap: 12px; min-height: 79px; padding: 15px 19px; border-right: 1px solid rgba(16,45,42,.15); }
+    .signal:last-child { border-right: 0; }
+    .signal strong { font-size: 1.7rem; line-height: 1; letter-spacing: -.07em; }
+    .signal span { max-width: 120px; color: #405849; font-size: .68rem; line-height: 1.3; }
+
+    section { padding: 88px 0; }
+    .section-kicker { margin: 0 0 10px; color: #68802e; text-transform: uppercase; font-size: .66rem; font-weight: 820; letter-spacing: .15em; }
+    .section-title { max-width: 790px; margin: 0; font-size: clamp(2.2rem,4.5vw,4.2rem); line-height: 1.02; letter-spacing: -.075em; }
+    .section-intro { max-width: 710px; margin: 17px 0 0; color: var(--muted); font-size: .97rem; }
+    .section-head { margin-bottom: 35px; }
+    .question-section { background: var(--card); }
+    .question-layout { display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; gap: 58px; }
+    .question-card { padding: 31px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .question-card blockquote { margin: 0; color: var(--deep); font-size: clamp(1.55rem,3vw,2.45rem); line-height: 1.2; letter-spacing: -.055em; font-weight: 720; }
+    .question-card blockquote em { color: #718b27; font-style: normal; }
+    .question-note { margin: 17px 0 0; color: var(--muted); font-size: .78rem; }
+    .principle-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .principle { display: grid; grid-template-columns: 36px 1fr; gap: 13px; align-items: start; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .principle:last-child { border-bottom: 0; }
+    .principle-num { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--deep); color: var(--lime); font: 700 .61rem ui-monospace, monospace; }
+    .principle h3 { margin: 0; font-size: .86rem; letter-spacing: -.02em; }
+    .principle p { margin: 4px 0 0; color: var(--muted); font-size: .72rem; }
+
+    .paths-section { background: #e9e9dc; }
+    .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .path-card { position: relative; overflow: hidden; min-height: 250px; padding: 25px; border: 1px solid rgba(23,45,43,.12); border-radius: 18px; background: rgba(255,253,247,.75); }
+    .path-card.dynamic { background: var(--deep); color: #f7f8ef; border-color: var(--deep); }
+    .path-number { display: inline-flex; align-items: center; justify-content: center; width: 31px; height: 31px; border-radius: 9px; background: #e4e8d9; color: #667d27; font: 800 .64rem ui-monospace, monospace; }
+    .dynamic .path-number { background: rgba(216,242,106,.15); color: var(--lime); }
+    .path-card h3 { margin: 20px 0 8px; font-size: 1.25rem; letter-spacing: -.045em; }
+    .path-card p { max-width: 480px; margin: 0; color: var(--muted); font-size: .81rem; }
+    .dynamic p { color: #b7c8be; }
+    .path-foot { position: absolute; right: 23px; bottom: 21px; left: 25px; display: flex; align-items: center; gap: 8px; padding-top: 13px; border-top: 1px solid rgba(23,45,43,.12); color: #53665d; font-size: .65rem; }
+    .dynamic .path-foot { border-top-color: rgba(255,255,255,.14); color: #b7c8be; }
+    .path-foot span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--lime-deep); }
+    .dynamic .path-foot span { background: var(--lime); }
+
+    .results-section { background: var(--card); }
+    .result-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 20px; align-items: stretch; }
+    .result-lead { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px; padding: 26px; border-radius: 19px; background: var(--deep); color: #f6f7ee; }
+    .result-lead::after { content: "4:1"; position: absolute; right: -7px; bottom: -30px; color: rgba(216,242,106,.08); font-size: 9rem; font-weight: 850; line-height: 1; letter-spacing: -.1em; }
+    .result-lead .section-kicker { color: var(--lime); }
+    .result-lead h3 { position: relative; z-index: 1; max-width: 310px; margin: 28px 0 0; font-size: 2rem; line-height: 1.03; letter-spacing: -.06em; }
+    .result-lead p { position: relative; z-index: 1; max-width: 320px; margin: 13px 0 0; color: #b8c9c0; font-size: .75rem; }
+    .neutral-tag { position: relative; z-index: 1; display: inline-flex; align-self: flex-start; padding: 7px 10px; border-radius: 999px; background: rgba(216,242,106,.13); color: var(--lime); font: 700 .6rem ui-monospace, monospace; }
+    .experiment-list { display: grid; gap: 8px; }
+    .experiment-row { display: grid; grid-template-columns: 75px 1fr auto; gap: 13px; align-items: center; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: #faf9f2; }
+    .experiment-id { color: #627b28; font: 800 .68rem ui-monospace, monospace; }
+    .experiment-row p { margin: 0; color: #5b6f68; font-size: .69rem; }
+    .outcome { padding: 5px 8px; border-radius: 999px; background: #e6efc6; color: #51651d; font: 750 .56rem ui-monospace, monospace; white-space: nowrap; }
+    .outcome.trade { background: #fbe0d9; color: #a84837; }
+    .d010 { margin-top: 27px; padding: 26px; border: 1px solid var(--line); border-radius: 19px; background: var(--paper); }
+    .d010-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; }
+    .d010-head h3 { margin: 0; font-size: 1.15rem; letter-spacing: -.04em; }
+    .d010-head p { max-width: 650px; margin: 6px 0 0; color: var(--muted); font-size: .73rem; }
+    .trade-stamp { flex: 0 0 auto; padding: 6px 9px; border: 1px solid rgba(244,125,102,.32); border-radius: 999px; color: #b65040; font: 750 .57rem ui-monospace, monospace; }
+    .metric-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 9px; margin-top: 20px; }
+    .metric { padding: 14px; border-radius: 12px; background: var(--card); }
+    .metric span { display: block; color: #7a8a82; font-size: .58rem; text-transform: uppercase; letter-spacing: .08em; }
+    .metric strong { display: block; margin-top: 8px; font-size: 1.37rem; letter-spacing: -.06em; }
+    .metric strong.good { color: #5b7621; }
+    .metric strong.warn { color: #c65f4c; }
+    .d010-note { margin: 16px 0 0; padding-left: 13px; border-left: 2px solid var(--coral); color: #64776f; font-size: .71rem; }
+    .d010-note strong { color: var(--ink); }
+
+    .figure-section { background: var(--deep); color: #f6f7ee; }
+    .figure-section .section-kicker { color: var(--lime); }
+    .figure-section .section-intro { color: #b5c7bd; }
+    .figure-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 14px; }
+    .figure-card { grid-column: span 2; overflow: hidden; border: 1px solid rgba(255,255,255,.13); border-radius: 15px; background: #f8f7ef; color: var(--ink); box-shadow: 0 12px 28px rgba(0,0,0,.14); }
+    .figure-card:nth-child(4),.figure-card:nth-child(5),.figure-card:nth-child(6),.figure-card:nth-child(7) { grid-column: span 3; }
+    .figure-art { display: grid; place-items: center; min-height: 190px; padding: 13px; background: #fffdf7; }
+    .figure-art img { display: block; width: 100%; max-height: 245px; object-fit: contain; }
+    .figure-card figcaption { min-height: 67px; padding: 13px 15px 16px; border-top: 1px solid #e6e7dd; }
+    .figure-index { display: block; margin-bottom: 4px; color: #718a2e; font: 800 .56rem ui-monospace, monospace; letter-spacing: .09em; text-transform: uppercase; }
+    .figure-card strong { display: block; font-size: .78rem; letter-spacing: -.015em; }
+    .figure-note { margin: 17px 0 0; color: #9db0a4; font-size: .67rem; }
+
+    .scope-section { background: var(--paper); }
+    .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .scope-card { padding: 23px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); }
+    .scope-card h3 { margin: 0 0 13px; font-size: 1rem; letter-spacing: -.035em; }
+    .scope-card ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .scope-card li { display: grid; grid-template-columns: 18px 1fr; gap: 9px; color: #63766f; font-size: .72rem; }
+    .scope-card li::before { content: ""; width: 7px; height: 7px; margin-top: 7px; border-radius: 50%; background: var(--lime-deep); }
+    .scope-card.limit li::before { background: var(--coral); }
+    .code-panel { margin-top: 16px; padding: 18px 20px; border-radius: 15px; background: var(--deep); color: #d6e0d7; overflow: auto; }
+    .code-panel-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 11px; color: #9db0a4; font: .59rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; }
+    pre { margin: 0; color: #e8f0df; font: .76rem/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+    pre .cmd { color: var(--lime); }
+
+    .citation-section { padding: 66px 0; background: #e2e4d6; }
+    .citation-box { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 28px 30px; border: 1px solid #cdd4c4; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+    .citation-label { margin: 0 0 7px; color: #70882d; font-size: .62rem; font-weight: 820; letter-spacing: .14em; text-transform: uppercase; }
+    .citation-text { max-width: 760px; margin: 0; color: #52645d; font-size: .76rem; }
+    .citation-links { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 12px; }
+    .citation-links a { color: #627b28; font-size: .67rem; font-weight: 740; text-decoration: none; }
+    .citation-links a:hover { text-decoration: underline; }
+    .doi { padding: 11px 13px; border: 1px solid #cdd4c4; border-radius: 10px; color: #435a51; font: .67rem ui-monospace, monospace; text-decoration: none; white-space: nowrap; }
+    .doi:hover { border-color: #8fa832; color: #617a24; }
+
+    footer { padding: 46px 0 22px; background: #102d2a; color: #c1d0c7; }
+    .footer-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 40px; padding-bottom: 32px; }
+    .footer-col h4 { margin: 0 0 13px; color: #f7f8ed; font-size: .81rem; }
+    .footer-col ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .footer-col a { color: #9eb1a5; font-size: .73rem; text-decoration: none; }
+    .footer-col a:hover { color: var(--lime); }
+    .copyright { margin: 0; padding-top: 17px; border-top: 1px solid rgba(255,255,255,.13); color: #8ea398; font-size: .68rem; }
+
+    @media (max-width: 980px) {
+      .hero-grid { gap: 30px; }
+      .route-card { padding: 19px; }
+      .figure-grid { grid-template-columns: repeat(4,1fr); }
+      .figure-card,.figure-card:nth-child(n) { grid-column: span 2; }
+      .figure-card:last-child { grid-column: 2 / span 2; }
+      .signal { padding-inline: 12px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 34px,var(--max)); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 54px 0 50px; }
+      .hero-grid,.question-layout,.result-grid,.scope-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 35px; }
+      h1 { font-size: clamp(3.25rem,14vw,5.5rem); }
+      .route-card { max-width: 540px; transform: none; }
+      section { padding: 64px 0; }
+      .question-layout { gap: 28px; }
+      .signal-grid { grid-template-columns: repeat(2,1fr); }
+      .signal:nth-child(2) { border-right: 0; }
+      .signal:nth-child(-n+2) { border-bottom: 1px solid rgba(16,45,42,.15); }
+      .path-grid { grid-template-columns: 1fr; }
+      .result-lead { min-height: 260px; }
+      .figure-grid { grid-template-columns: repeat(2,1fr); }
+      .figure-card,.figure-card:nth-child(n),.figure-card:last-child { grid-column: auto; }
+      .citation-box { grid-template-columns: 1fr; }
+      .doi { justify-self: start; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 28px); }
+      .hero-meta { gap: 9px; }
+      .route-row { grid-template-columns: 79px 1fr; gap: 8px; }
+      .route-axis { margin-left: 87px; }
+      .route-card { padding: 16px; }
+      .signal { min-height: 70px; gap: 8px; padding: 11px 9px; }
+      .signal strong { font-size: 1.45rem; }
+      .signal span { font-size: .61rem; }
+      .question-card,.d010 { padding: 21px; }
+      .experiment-row { grid-template-columns: 61px 1fr; gap: 8px; }
+      .outcome { grid-column: 2; justify-self: start; }
+      .metric-grid { grid-template-columns: repeat(2,1fr); }
+      .d010-head { flex-direction: column; }
+      .trade-stamp { align-self: flex-start; }
+      .figure-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
+      .footer-col:last-child { grid-column: span 2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Q-Migrate home"><span class="brand-mark"><span>Q↗</span></span><span>Q-Migrate</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#research">Research</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#figures">Figures</a>
+        <a class="nav-cta" href="#citation">Read the paper ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Post-quantum migration · Research framework</p>
+          <h1>When the plan shifts, does <em>rescheduling help?</em></h1>
+          <p class="hero-copy">Q-Migrate studies dynamic rescheduling for quantum-safe data migration under joint temporal and operational uncertainty. The focus is not only which task runs next, but whether adapting the plan improves outcomes—and what that adaptation costs.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#results">Explore the findings <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="https://doi.org/10.5281/zenodo.24949611" target="_blank" rel="noopener">Open the paper ↗</a>
+          </div>
+          <div class="hero-meta"><span class="meta-dot" aria-hidden="true"></span><span>Research draft · v0.1.0</span><span class="meta-sep" aria-hidden="true"></span><span>40 automated tests passed</span><span class="meta-sep" aria-hidden="true"></span><span>20-task reference DAG</span></div>
+        </div>
+        <div class="route-card" role="img" aria-label="Conceptual view of a schedule event and two response paths: no rescheduling and reservation-aware rescheduling">
+          <div class="route-card-head"><div><strong>One event. Two scheduling paths.</strong><span>A conceptual view of the comparison design</span></div><span class="live-tag">REFERENCE MODEL</span></div>
+          <div class="route-event"><span class="event-pill">t = 10</span><span>Operational delay enters the plan</span></div>
+          <div class="route-row"><div class="route-label"><b>A · Baseline</b><small>Corrected no-reschedule</small></div><div class="route-line"><i class="event-line"></i><i class="task-block" style="width:15%"></i><i class="task-block blue" style="width:19%"></i><i class="task-block muted" style="width:12%"></i><i class="task-block coral" style="width:21%"></i></div></div>
+          <div class="route-row"><div class="route-label"><b>B · Adaptive</b><small>Reservations held</small></div><div class="route-line"><i class="event-line"></i><i class="task-block" style="width:15%"></i><i class="task-block blue" style="width:19%"></i><i class="task-block ghost" style="width:12%"></i><i class="task-block coral" style="width:21%"></i></div></div>
+          <div class="route-axis"><span>time →</span><span>pending work re-solved</span></div>
+          <p class="route-caption"><strong>Schematic only.</strong> The plotted experiment outputs are shown in the figure gallery below.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="signal-band" aria-label="Study snapshot">
+      <div class="wrap signal-grid">
+        <div class="signal"><strong>05</strong><span>deterministic experiments</span></div>
+        <div class="signal"><strong>20</strong><span>tasks in the reference DAG</span></div>
+        <div class="signal"><strong>40</strong><span>automated tests reported passing</span></div>
+        <div class="signal"><strong>4 / 5</strong><span>scenarios with a neutral outcome</span></div>
+      </div>
+    </div>
+
+    <section class="question-section" id="research">
+      <div class="wrap question-layout">
+        <div>
+          <p class="section-kicker">The research question</p>
+          <h2 class="section-title">Adaptation is a decision, not an automatic win.</h2>
+          <p class="section-intro">A new forecast or operational disruption can change the conditions around a migration plan. Q-Migrate compares a corrected no-reschedule baseline with a reservation-aware rescheduler under the same event.</p>
+        </div>
+        <div>
+          <div class="question-card">
+            <blockquote>When does dynamic rescheduling <em>improve</em> outcomes, when is it neutral, and when does it trade off?</blockquote>
+            <p class="question-note">Measured on five deterministic experiments using a fixed, synthetic 20-task DAG. These findings are conditional on the tested reference instance.</p>
+          </div>
+          <ul class="principle-list" style="margin-top:18px">
+            <li class="principle"><span class="principle-num">01</span><div><h3>Temporal uncertainty</h3><p>New information can update the absolute quantum-arrival forecast, Z.</p></div></li>
+            <li class="principle"><span class="principle-num">02</span><div><h3>Operational uncertainty</h3><p>Delays, resource scarcity, and failures can disrupt task execution.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="paths-section" id="method">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">Two paths after an event</p>
+          <h2 class="section-title">The comparison keeps the baseline honest.</h2>
+          <p class="section-intro">The reference path respects dependencies and resource capacity. Only descendants and resource-conflicting tasks shift; the adaptive path freezes running work as reservations and re-solves the pending/ready sub-problem.</p>
+        </div>
+        <div class="path-grid">
+          <article class="path-card">
+            <span class="path-number">A</span>
+            <h3>Corrected no-reschedule baseline</h3>
+            <p>Continue the existing plan after the event while respecting the DAG and resource limits. The baseline is corrected rather than leaving every task fixed regardless of feasibility.</p>
+            <div class="path-foot"><span></span>Reference schedule · dependency and capacity constraints preserved</div>
+          </article>
+          <article class="path-card dynamic">
+            <span class="path-number">B</span>
+            <h3>Reservation-aware rescheduler</h3>
+            <p>Keep running tasks as reservations, then re-solve the pending and ready tasks. Compare its schedule with path A under the same scenario conditions.</p>
+            <div class="path-foot"><span></span>Dynamic schedule · running tasks remain frozen</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section" id="results">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">What the five experiments found</p>
+          <h2 class="section-title">Mostly neutral—until resources get tight.</h2>
+          <p class="section-intro">Across D-006-R through D-010, four scenarios returned the same schedule under A and B. In the single resource-scarce scenario, rescheduling reduced cumulative pressure and violation but resulted in one additional missed task.</p>
+        </div>
+        <div class="result-grid">
+          <aside class="result-lead">
+            <span class="neutral-tag">FOUR NEUTRAL · ONE TRADE-OFF</span>
+            <div><p class="section-kicker">Across five scenarios</p><h3>Rescheduling is not a universal improvement.</h3><p>The reported effects are specific to the tested 20-task DAG, event design, and resource capacities.</p></div>
+          </aside>
+          <div class="experiment-list" aria-label="Summary of five experiments">
+            <div class="experiment-row"><span class="experiment-id">D-006-R</span><p>C1 delayed +4 · Y original · Z = 96 · capacity 3</p><span class="outcome">B = A · NEUTRAL</span></div>
+            <div class="experiment-row"><span class="experiment-id">D-007</span><p>B1 delayed +4 · Y original · Z = 96 · capacity 3</p><span class="outcome">B = A · NEUTRAL</span></div>
+            <div class="experiment-row"><span class="experiment-id">D-008</span><p>C1 +4 · Z reduced to 86 · Y original · capacity 3</p><span class="outcome">B = A · NEUTRAL</span></div>
+            <div class="experiment-row"><span class="experiment-id">D-009</span><p>C1 delayed +4 · Y doubled · Z = 96 · capacity 3</p><span class="outcome">B = A · NEUTRAL</span></div>
+            <div class="experiment-row"><span class="experiment-id">D-010</span><p>C1 +4 · Y doubled · Z = 96 · capacity 2</p><span class="outcome trade">B ≠ A · TRADE-OFF</span></div>
+          </div>
+        </div>
+        <article class="d010">
+          <div class="d010-head"><div><h3>D-010 · The resource-scarce case</h3><p>Both paths have makespan 61. Under B, cumulative pressure and violation are lower, while the count of missed tasks rises from six to seven. The independent contribution of EDF is not isolated in this experiment.</p></div><span class="trade-stamp">CAPACITY = 2</span></div>
+          <div class="metric-grid">
+            <div class="metric"><span>Makespan · A → B</span><strong>61 → 61</strong></div>
+            <div class="metric"><span>Missed tasks · A → B</span><strong class="warn">6 → 7</strong></div>
+            <div class="metric"><span>Cumulative pressure · Δ</span><strong class="good">−170</strong></div>
+            <div class="metric"><span>Cumulative violation · Δ</span><strong class="good">−322</strong></div>
+          </div>
+          <p class="d010-note"><strong>Operational explanation:</strong> task F2 moves from [20, 24] in A to [45, 49] in B. The recorded resource trace has no two-unit window before t = 45; its final margin shifts from +8 to −17.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="figure-section" id="figures">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">The evidence · Figures 01–07</p>
+          <h2 class="section-title">Seven views into the Q-Migrate study.</h2>
+          <p class="section-intro">System model, scheduling paths, reference DAG, scenario outputs, resource use, cross-experiment comparison, and the binding critical path.</p>
+        </div>
+        <div class="figure-grid">
+          <figure class="figure-card"><div class="figure-art"><img src="assets/Figure_01_System_Model.png" alt="Q-Migrate state model showing temporal and operational state variables" loading="lazy" decoding="async"></div><figcaption><span class="figure-index">Figure 01</span><strong>System model</strong></figcaption></figure>
+          <figure class="figure-card"><div class="figure-art"><img src="assets/Figure_02_Architecture.png" alt="Architecture comparison of corrected baseline A and reservation-aware path B" loading="lazy" decoding="async"></div><figcaption><span class="figure-index">Figure 02</span><strong>Scheduling architecture · A vs. B</strong></figcaption></figure>
+          <figure class="figure-card"><div class="figure-art"><img src="assets/Figure_03_Reference_DAG.png" alt="Reference directed acyclic graph of 20 synthetic migration tasks" loading="lazy" decoding="async"></div><figcaption><span class="figure-index">Figure 03</span><strong>Reference 20-task DAG</strong></figcaption></figure>
+          <figure class="figure-card"><div class="figure-art"><img src="assets/Figure_04_Gantt_D006R.png" alt="Gantt chart for experiment D-006-R, where schedules A and B coincide" loading="lazy" decoding="async"></div><figcaption><span class="figure-index">Figure 04</span><strong>D-006-R Gantt · A = B</strong></figcaption></figure>
+          <figure class="figure-card"><div class="figure-art"><img src="assets/Figure_05_Resource_Trace_D010.png" alt="Resource occupancy trace for resource-scarce experiment D-010" loading="lazy" decoding="async"></div><figcaption><span class="figure-index">Figure 05</span><strong>D-010 resource trace</strong></figcaption></figure>
+          <figure class="figure-card"><div class="figure-art"><img src="assets/Figure_06_Cross_Experiment.png" alt="Comparison of rescheduling outcomes across five experiments" loading="lazy" decoding="async"></div><figcaption><span class="figure-index">Figure 06</span><strong>Cross-experiment comparison</strong></figcaption></figure>
+          <figure class="figure-card"><div class="figure-art"><img src="assets/Figure_07_Critical_Path.png" alt="Critical path C1 to E1 to G1 to H2 to J2 in the reference task graph" loading="lazy" decoding="async"></div><figcaption><span class="figure-index">Figure 07</span><strong>The binding critical path</strong></figcaption></figure>
+        </div>
+        <p class="figure-note">Figure sources follow the README repository paths under <code>assets/</code>. The page expects the published PNG files to be present in that folder beside this index file.</p>
+      </div>
+    </section>
+
+    <section class="scope-section" id="scope">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">A defined research boundary</p>
+          <h2 class="section-title">A focused reference study, not a deployment claim.</h2>
+          <p class="section-intro">Q-Migrate reports deterministic computational experiments and analytical indicators. It does not claim real-world validation or general improvement from dynamic rescheduling.</p>
+        </div>
+        <div class="scope-grid">
+          <article class="scope-card"><h3>Modelled in v0.1.0</h3><ul><li>Twenty synthetic tasks on one fixed DAG.</li><li>One event per experiment, with exact deterministic comparison.</li><li>Topological + EDF baseline and reservation-aware dynamic rescheduler.</li><li>Separate safety-margin pressure and feasibility-violation indicators.</li><li>Three stability metrics: S_order, S_absolute, and D_start.</li></ul></article>
+          <article class="scope-card limit"><h3>Not evaluated yet</h3><ul><li>DAGs with 100 or more tasks.</li><li>Multiple simultaneous events.</li><li>Threshold-based rescheduling triggers.</li><li>Interruption of running tasks.</li><li>Production deployment or operational readiness.</li></ul></article>
+        </div>
+        <div class="code-panel">
+          <div class="code-panel-top"><span>Quick start</span><span>Python 3.10+</span></div>
+          <pre><span class="cmd">pip install qmigrate</span>
+
+from src.qmigrate.constraints import DependencyGraph
+from src.qmigrate.scheduler import schedule
+from src.qmigrate.state_model import MigrationTask, SimulationState
+
+# Build a small state and schedule it
+...</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="citation-section" id="citation">
+      <div class="wrap citation-box">
+        <div>
+          <p class="citation-label">Citation · Q-Migrate v0.1.0</p>
+          <p class="citation-text">Baladi, S. (2026). <em>Q-Migrate: Dynamic Rescheduling for Quantum-Safe Data Migration under Joint Temporal and Operational Uncertainty</em> (Version 0.1.0). Zenodo.</p>
+          <div class="citation-links"><a href="https://pypi.org/project/qmigrate/" target="_blank" rel="noopener">PyPI package</a><a href="https://doi.org/10.6084/m9.figshare.35249959" target="_blank" rel="noopener">Figshare</a><a href="https://doi.org/10.17605/OSF.IO/65TJU" target="_blank" rel="noopener">OSF preregistration</a><a href="https://orcid.org/0009-0003-8903-0029" target="_blank" rel="noopener">ORCID</a></div>
+        </div>
+        <a class="doi" href="https://doi.org/10.5281/zenodo.24949611" target="_blank" rel="noopener">10.5281/zenodo.24949611 ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="documentation.html">Documentation</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="reports.html">Reports</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Repositories</h4>
+          <ul>
+            <li><a href="https://github.com/gitdeeper16/qmigrate">GitHub</a></li>
+            <li><a href="https://gitlab.com/gitdeeper16/qmigrate">GitLab</a></li>
+            <li><a href="https://gitea.com/gitdeeper16/qmigrate">Gitea</a></li>
+            <li><a href="https://codeberg.org/gitdeeper16/qmigrate">Codeberg</a></li>
+            <li><a href="https://bitbucket.org/gitdeeper16/qmigrate">Bitbucket</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="https://pypi.org/project/qmigrate/">PyPI Package</a></li>
+            <li><a href="https://doi.org/10.5281/zenodo.24949611">Zenodo DOI</a></li>
+            <li><a href="https://doi.org/10.6084/m9.figshare.35249959">Figshare DOI</a></li>
+            <li><a href="https://doi.org/10.17605/OSF.IO/65TJU">OSF Preregistration</a></li>
+            <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Q-Migrate | Samir Baladi | CC-BY-4.0</p>
+    </div>
+  </footer>
+</body>
+</html>

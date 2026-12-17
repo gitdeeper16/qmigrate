@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d2a">
+  <meta name="description" content="Q-Migrate technical documentation: state model, scheduling paths, metrics, experiment protocol, reproducibility, and citation.">
+  <title>Q-Migrate — Documentation</title>
+  <style>
+    :root{--deep:#102d2a;--deep2:#183b36;--line:rgba(235,245,229,.12);--ink:#f5f7ed;--muted:#b2c3b8;--soft:#8fa69a;--lime:#d8f26a;--coral:#f47d66;--blue:#91aaf2;--max:1320px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 80% 0%,rgba(216,242,106,.09),transparent 28%),linear-gradient(145deg,#102d2a 0%,#112925 55%,#0d2523 100%);font:14px/1.58 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 46px));margin:0 auto}
+    .topbar{position:sticky;top:0;z-index:30;background:rgba(16,45,42,.94);border-bottom:1px solid rgba(255,255,255,.11);backdrop-filter:blur(14px)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:inline-flex;align-items:center;gap:10px;color:#fffdf7;text-decoration:none;font-size:1rem;font-weight:780;letter-spacing:-.04em}.brand-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px 10px 10px 4px;background:var(--lime);color:var(--deep);font:800 .7rem ui-monospace,monospace;transform:rotate(-3deg)}.nav-links{display:flex;align-items:center;gap:20px}.nav-links a{color:#b9c9bf;text-decoration:none;font-size:.72rem;font-weight:650}.nav-links a:hover{color:var(--lime)}.nav-links .nav-paper{padding:8px 12px;border:1px solid rgba(216,242,106,.4);border-radius:999px;color:var(--lime)}
+    .layout{display:grid;grid-template-columns:215px minmax(0,1fr);gap:22px;align-items:start;width:min(1450px,100%);margin:0 auto;padding:22px 23px 52px}.sidebar{position:sticky;top:91px;padding:17px 12px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.035)}.side-label{margin:2px 10px 8px;color:#829b8e;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.side-links{display:grid;gap:4px;margin:0 0 22px;padding:0;list-style:none}.side-links a{display:block;padding:9px 10px;border-radius:8px;color:#c0d0c5;text-decoration:none;font-size:.69rem;font-weight:620}.side-links a:hover{background:rgba(216,242,106,.10);color:var(--lime)}.project-card{padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(255,255,255,.035)}.project-card strong{display:block;color:#f5f7ed;font-size:.7rem}.project-card span{display:block;margin-top:4px;color:var(--soft);font-size:.61rem}
+    .main{min-width:0}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:4px 0 18px}.eyebrow{margin:0 0 7px;color:var(--lime);font-size:.61rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{margin:0;font-size:clamp(2rem,3.5vw,3.35rem);line-height:1.02;letter-spacing:-.075em}.page-head p{max-width:760px;margin:10px 0 0;color:var(--muted);font-size:.78rem}.version-pill{flex:0 0 auto;padding:6px 9px;border:1px solid rgba(216,242,106,.28);border-radius:999px;color:var(--lime);font:700 .56rem ui-monospace,monospace;letter-spacing:.04em}
+    .notice{display:flex;gap:11px;align-items:flex-start;margin:0 0 17px;padding:13px 15px;border:1px solid rgba(244,125,102,.24);border-radius:12px;background:rgba(244,125,102,.065);color:#d4c7bc;font-size:.66rem}.notice-mark{flex:0 0 20px;width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:rgba(244,125,102,.15);color:#ffab98;font-weight:850}.notice strong{color:#ffab98}
+    .section{margin-top:27px;scroll-margin-top:90px}.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 11px}.section-head h2{margin:0;font-size:1.08rem;letter-spacing:-.04em}.section-head p{max-width:650px;margin:5px 0 0;color:#9daf9f;font-size:.65rem}.section-kicker{color:var(--lime);font:750 .55rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}.panel{min-width:0;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.025));box-shadow:0 10px 25px rgba(0,0,0,.09)}.inner{padding:14px 15px}.inner h3{margin:0 0 7px;font-size:.74rem}.inner p{margin:0;color:#aebfb4;font-size:.63rem}.inner p+p{margin-top:9px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:11px}.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.state-line{margin:10px 0;padding:11px 12px;border:1px solid rgba(216,242,106,.16);border-radius:9px;background:rgba(216,242,106,.045);color:#e4edcc;font:650 .73rem ui-monospace,monospace;overflow-wrap:anywhere}.token-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.token-row span{padding:5px 7px;border:1px solid rgba(255,255,255,.1);border-radius:7px;color:#cbd6cb;font:.54rem ui-monospace,monospace}.data-table{width:100%;border-collapse:collapse;text-align:left}.data-table th,.data-table td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.075);vertical-align:top}.data-table th{color:#8fa397;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;font-weight:760}.data-table td{color:#c2d0c6;font-size:.61rem}.data-table td:first-child{color:#f2f4e9;font-weight:670}.data-table tr:last-child td{border-bottom:0}.table-scroll{overflow:auto}
+    .decision-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035)}.decision-card small{color:var(--lime);font:750 .53rem ui-monospace,monospace;letter-spacing:.1em}.decision-card h3{margin:8px 0 6px;font-size:.69rem}.decision-card p{margin:0;color:#aebfb4;font-size:.59rem}
+    .figure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.figure-panel{overflow:hidden}.figure-frame{display:grid;place-items:center;min-height:155px;padding:10px;background:#f8f7ef}.figure-frame img{display:block;width:100%;max-height:210px;object-fit:contain}.figure-caption{padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.08)}.figure-caption span{display:block;margin-bottom:4px;color:var(--lime);font:750 .5rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}.figure-caption strong{display:block;color:#eff2e7;font-size:.62rem}.figure-caption p{margin:5px 0 0;color:#95a99c;font-size:.55rem}
+    .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.step{position:relative;padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.035)}.step b{display:block;color:var(--lime);font:750 .55rem ui-monospace,monospace}.step strong{display:block;margin:7px 0 4px;font-size:.62rem}.step span{display:block;color:#aebfb4;font-size:.56rem}
+    .run-list{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}.run-list li{padding:8px 9px;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.025);color:#bac9be;font-size:.59rem}.run-list code{color:#e6efce;font:.56rem ui-monospace,monospace;overflow-wrap:anywhere}.codebox{margin:10px 0 0;padding:13px 14px;border:1px solid rgba(255,255,255,.11);border-radius:10px;background:rgba(0,0,0,.18);color:#d9e9c6;font:.61rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;white-space:pre}
+    .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.test{padding:11px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(255,255,255,.03)}.test span{display:block;color:#94a99a;font-size:.55rem}.test strong{display:block;margin-top:5px;color:var(--lime);font-size:.78rem}.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scope-item{display:flex;gap:8px;padding:9px;border:1px solid rgba(255,255,255,.075);border-radius:9px;background:rgba(255,255,255,.025);color:#b3c1b6;font-size:.59rem}.scope-item i{flex:0 0 auto;color:#ffab98;font:700 .53rem ui-monospace,monospace;font-style:normal}
+    .author-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.author-card{display:flex;align-items:flex-start;gap:12px;padding:15px}.author-mark{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(216,242,106,.13);color:var(--lime);font:800 .72rem ui-monospace,monospace}.author-card h3{margin:0 0 5px;font-size:.75rem}.author-card p{margin:0;color:#aebfb4;font-size:.61rem}.author-card a{color:var(--lime);text-decoration:none}.citation-card{padding:15px}.citation-card h3{margin:0 0 8px;font-size:.72rem}.citation-card p{margin:0;color:#c0cbc0;font-size:.62rem}.citation-card .bib{margin-top:10px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:9px;background:rgba(0,0,0,.18);color:#dce8ce;font:.59rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;white-space:pre}.citation-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.citation-links a{padding:6px 8px;border:1px solid rgba(216,242,106,.23);border-radius:7px;color:var(--lime);font-size:.57rem;text-decoration:none}.citation-links a:hover{background:rgba(216,242,106,.1)}
+    .footer{margin-top:6px;padding:33px 0 18px;border-top:1px solid rgba(255,255,255,.09);background:rgba(8,29,27,.6);color:#c1d0c7}.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-bottom:22px}.footer-col h4{margin:0 0 10px;color:#f4f6ec;font-size:.75rem}.footer-col ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}.footer-col a{color:#96ab9d;font-size:.64rem;text-decoration:none}.footer-col a:hover{color:var(--lime)}.copyright{margin:0;padding-top:13px;border-top:1px solid rgba(255,255,255,.1);color:#81988b;font-size:.61rem}
+    @media(max-width:1100px){.layout{grid-template-columns:185px minmax(0,1fr);gap:14px;padding-inline:15px}.steps{grid-template-columns:repeat(3,1fr)}.figure-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.wrap{width:min(100% - 30px,var(--max))}.nav{min-height:62px}.nav-links{gap:12px}.nav-links a:not(.nav-paper){display:none}.layout{display:block;padding:19px 15px 38px}.sidebar{display:none}.page-head{align-items:flex-start;flex-direction:column}.version-pill{align-self:flex-start}.two-col,.author-grid{grid-template-columns:1fr}.figure-grid{grid-template-columns:1fr 1fr}.section-head{align-items:flex-start;flex-direction:column}.three-col{grid-template-columns:1fr 1fr}.footer-grid{gap:18px}}
+    @media(max-width:480px){.wrap{width:calc(100% - 26px)}.layout{padding-inline:12px}.steps{grid-template-columns:1fr 1fr}.test-grid,.scope-grid,.figure-grid,.three-col{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-col:last-child{grid-column:span 2}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Q-Migrate home"><span class="brand-mark">Q↗</span><span>Q-Migrate</span></a>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="index.html">Home</a><a href="#model">Model</a><a href="#workflow">Workflow</a><a href="#reproduce">Reproduce</a><a href="#citation">Citation</a><a class="nav-paper" href="https://doi.org/10.5281/zenodo.24949611" target="_blank" rel="noopener">Research paper ↗</a></nav>
+  </div></header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Documentation contents">
+      <p class="side-label">Documentation</p>
+      <ul class="side-links"><li><a href="#model">▦ &nbsp; Model and assumptions</a></li><li><a href="#scheduling">≋ &nbsp; Scheduling paths</a></li><li><a href="#metrics">▤ &nbsp; Indicators and metrics</a></li><li><a href="#workflow">↗ &nbsp; Experiment workflow</a></li><li><a href="#quickstart">⌘ &nbsp; Installation and API</a></li><li><a href="#reproduce">✓ &nbsp; Tests and reproduction</a></li><li><a href="#scope">⌁ &nbsp; Scope and limits</a></li><li><a href="#author">◉ &nbsp; Author and citation</a></li></ul>
+      <p class="side-label">Release</p><div class="project-card"><strong>Q-Migrate v0.1.0</strong><span>Python 3.10+</span><span>40 automated tests reported passing</span><span>DOI 10.5281/zenodo.24949611</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="page-head"><div><p class="eyebrow">Q-Migrate · Technical documentation</p><h1>Model, workflow<br>&amp; reproducibility.</h1><p>Q-Migrate is a research framework for comparing dynamic rescheduling with a corrected no-reschedule baseline during quantum-safe data migration under temporal and operational uncertainty.</p></div><span class="version-pill">V0.1.0 · RESEARCH DRAFT</span></header>
+      <div class="notice"><span class="notice-mark">!</span><span><strong>Research scope:</strong> Q-Migrate documents an evaluated framework and five experiments on one fixed 20-task DAG. It is not a general-purpose migration scheduler or a production deployment.</span></div>
+
+      <section class="section" id="model">
+        <div class="section-head"><div><h2>Model and assumptions</h2><p>The model combines temporal information with operational state while keeping the forecast date distinct from elapsed time.</p></div><span class="section-kicker">State model</span></div>
+        <article class="panel inner"><h3>Unified state representation</h3><p>The simulation state is written as a six-component tuple. The project defines <code>Z<sub>forecast</sub></code> as an absolute date. The passage of time reduces the remaining horizon without changing that forecast date.</p><div class="state-line">S<sub>t</sub> = (Z<sub>t</sub>, X<sub>t</sub>, R<sub>t</sub>, G<sub>t</sub>, Q<sub>t</sub>, E<sub>t</sub>)</div><p>Cognitive updates change Z<sub>t</sub>. Operational events change X<sub>t</sub>, R<sub>t</sub>, or Q<sub>t</sub>. The directed acyclic graph (DAG) encodes task precedence; resource capacity constrains concurrent execution.</p><div class="token-row"><span>Temporal / forecast uncertainty</span><span>Operational delays</span><span>Resource scarcity</span><span>Task dependencies</span></div></article>
+        <div class="three-col" style="margin-top:10px"><article class="decision-card"><small>DECISION 01</small><h3>Keep the state unified</h3><p>Represent forecast and operational conditions in one simulation state, with the forecast date separate from time passage.</p></article><article class="decision-card"><small>DECISION 02</small><h3>Separate the two risk indicators</h3><p>Safety-margin pressure is an early warning. Violation represents a missed-deadline feasibility failure.</p></article><article class="decision-card"><small>DECISION 03</small><h3>Use a corrected baseline</h3><p>Path A respects precedence and resource capacity instead of treating “no rescheduling” as a frozen schedule.</p></article></div>
+      </section>
+
+      <section class="section" id="scheduling">
+        <div class="section-head"><div><h2>Two scheduling paths</h2><p>Every experiment compares the same event under a baseline schedule and a reservation-aware reschedule.</p></div><span class="section-kicker">A / B design</span></div>
+        <div class="two-col">
+          <article class="panel inner"><h3>Path A · Corrected no-reschedule baseline</h3><p>Path A does not launch a full reschedule after the event. It still respects the DAG and available resource capacity. It shifts descendants of affected tasks and tasks that conflict for resources.</p><div class="token-row"><span>Precedence-aware</span><span>Capacity-aware</span><span>Local shifts only</span></div></article>
+          <article class="panel inner"><h3>Path B · Reservation-aware rescheduler</h3><p>Path B freezes tasks already running as resource reservations. It then re-solves the pending and ready sub-problem under the updated state.</p><div class="token-row"><span>Running tasks frozen</span><span>Reservations retained</span><span>Pending tasks re-solved</span></div></article>
+        </div>
+        <div class="figure-grid" style="margin-top:10px">
+          <figure class="panel figure-panel"><div class="figure-frame"><img src="assets/Figure_01_System_Model.png" alt="Q-Migrate state model and relationships among model variables" loading="lazy" decoding="async"></div><figcaption class="figure-caption"><span>Figure 01 · System model</span><strong>State and update paths</strong><p>Cognitive updates affect the forecast; operational events affect the operating state.</p></figcaption></figure>
+          <figure class="panel figure-panel"><div class="figure-frame"><img src="assets/Figure_02_Architecture.png" alt="Q-Migrate architecture comparing baseline A and rescheduling B" loading="lazy" decoding="async"></div><figcaption class="figure-caption"><span>Figure 02 · Architecture</span><strong>Baseline and reschedule converge for comparison</strong><p>The two paths are evaluated against the same event scenario.</p></figcaption></figure>
+          <figure class="panel figure-panel"><div class="figure-frame"><img src="assets/Figure_03_Reference_DAG.png" alt="Reference DAG of 20 migration tasks and dependency edges" loading="lazy" decoding="async"></div><figcaption class="figure-caption"><span>Figure 03 · Reference DAG</span><strong>Fixed 20-task topology</strong><p>Directed edges encode hard predecessor constraints.</p></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="section" id="metrics">
+        <div class="section-head"><div><h2>Indicators and schedule stability</h2><p>Risk outcomes and schedule changes are reported as separate quantities.</p></div><span class="section-kicker">Measurement</span></div>
+        <div class="two-col">
+          <article class="panel inner"><h3>Risk indicators</h3><p><strong>Pressure</strong> measures safety-margin pressure as an early warning. It can rise before a deadline is missed. <strong>Violation</strong> counts actual feasibility failures caused by missed deadlines. The indicators are evaluated separately at monthly sub-steps.</p></article>
+          <article class="panel inner"><h3>Stability metrics</h3><p>The framework records <code>S_order</code>, <code>S_absolute</code>, and <code>D_start</code> to compare schedule ordering and timing between A and B. The project reports these metrics separately from pressure and violation.</p><div class="token-row"><span>S_order</span><span>S_absolute</span><span>D_start</span></div></article>
+        </div>
+        <article class="panel inner" style="margin-top:10px"><h3>Comparison horizon</h3><p>Indicator comparisons use the minimum of the A and B makespans as their shared horizon. This prevents one path from accumulating measurements over a longer interval solely because it finishes later.</p></article>
+      </section>
+
+      <section class="section" id="workflow">
+        <div class="section-head"><div><h2>Experiment workflow</h2><p>Version 0.1.0 reports five deterministic event scenarios using the same 20-task reference topology.</p></div><span class="section-kicker">Five runs</span></div>
+        <div class="steps">
+          <article class="step"><b>D-006-R</b><strong>C1 delay</strong><span>Original Y · capacity 3</span></article>
+          <article class="step"><b>D-007</b><strong>Non-critical B1 delay</strong><span>Original Y · capacity 3</span></article>
+          <article class="step"><b>D-008</b><strong>C1 delay + lower Z</strong><span>Z = 86 · capacity 3</span></article>
+          <article class="step"><b>D-009</b><strong>C1 delay + doubled Y</strong><span>Capacity 3</span></article>
+          <article class="step"><b>D-010</b><strong>Resource-scarce case</strong><span>Doubled Y · capacity 2</span></article>
+        </div>
+        <article class="panel inner" style="margin-top:10px"><h3>Reference instance and protocol</h3><div class="table-scroll"><table class="data-table"><tbody>
+          <tr><td>Tasks</td><td>20 synthetic migration tasks on a fixed DAG</td></tr><tr><td>Y range</td><td>[8, 60], or [16, 120] when doubled</td></tr><tr><td>X range</td><td>[2, 8]</td></tr><tr><td>Resource demand</td><td>{1, 2}; four runs use capacity 3 and D-010 uses capacity 2</td></tr><tr><td>Event</td><td>Reference event C1 +4 at t = 10; D-007 uses a B1 delay</td></tr><tr><td>Forecast and safe margin</td><td>Z<sub>forecast</sub> = 96; M<sub>safe</sub> = 12, except D-008 reduces Z by 10</td></tr><tr><td>Evaluation</td><td>Exact deterministic comparison; pressure and violation at monthly sub-steps</td></tr>
+        </tbody></table></div></article>
+      </section>
+
+      <section class="section" id="quickstart">
+        <div class="section-head"><div><h2>Install and call the scheduler</h2><p>The package requires Python 3.10 or later. The quickstart follows the repository README.</p></div><span class="section-kicker">Python API</span></div>
+        <div class="two-col">
+          <article class="panel inner"><h3>Install from PyPI</h3><pre class="codebox"><code>pip install qmigrate</code></pre><h3 style="margin-top:13px">Install from source</h3><pre class="codebox"><code>git clone https://github.com/gitdeeper16/qmigrate.git
+cd qmigrate
+pip install -e ".[dev]"</code></pre></article>
+          <article class="panel inner"><h3>Minimal scheduling example</h3><pre class="codebox"><code>from src.qmigrate.constraints import DependencyGraph
+from src.qmigrate.scheduler import schedule
+from src.qmigrate.state_model import MigrationTask, SimulationState
+
+tasks = [
+    MigrationTask(task_id="A", Y_data=8, X_initial=4),
+    MigrationTask(task_id="B", Y_data=12, X_initial=3),
+]
+graph = DependencyGraph.from_edges(["A", "B"], [("A", "B")])
+state = SimulationState(
+    t=0, Z_forecast=96, tasks=tasks, resources_capacity=3
+)
+sched = schedule(state, graph, required_units={"A": 1, "B": 1})
+print(sched.tasks["A"], sched.tasks["B"], sched.makespan)</code></pre></article>
+        </div>
+      </section>
+
+      <section class="section" id="reproduce">
+        <div class="section-head"><div><h2>Reproduce the runs and tests</h2><p>Run experiment scripts from the repository root. The reported figure scripts use a fixed DAG and fixed event.</p></div><span class="section-kicker">Reproducibility</span></div>
+        <div class="two-col">
+          <article class="panel inner"><h3>Run the five experiments</h3><ul class="run-list"><li><code>PYTHONPATH=. python3 scripts/run_event_operational.py</code> · D-006-R</li><li><code>PYTHONPATH=. python3 scripts/run_event_b1_delay.py</code> · D-007</li><li><code>PYTHONPATH=. python3 scripts/run_event_combined.py</code> · D-008</li><li><code>PYTHONPATH=. python3 scripts/run_event_stress.py</code> · D-009</li><li><code>PYTHONPATH=. python3 scripts/run_d010_resource_scarcity.py</code> · D-010</li></ul></article>
+          <article class="panel inner"><h3>Run the automated test suite</h3><pre class="codebox"><code>pytest tests/ -q
+# 40 passed</code></pre><p style="margin-top:9px">The README reports these module counts: state model 6, constraints 6, scheduler 10, rescheduler 7, stability 6, and apply-delay behavior 5.</p></article>
+        </div>
+        <div class="test-grid" style="margin-top:10px"><div class="test"><span>State model</span><strong>6 tests</strong></div><div class="test"><span>Constraints</span><strong>6 tests</strong></div><div class="test"><span>Scheduler</span><strong>10 tests</strong></div><div class="test"><span>Rescheduler</span><strong>7 tests</strong></div><div class="test"><span>Stability</span><strong>6 tests</strong></div><div class="test"><span>Apply delay</span><strong>5 tests</strong></div></div>
+        <article class="panel inner" style="margin-top:10px"><h3>Verification evidence</h3><p>The release records the state model, two risk indicators, baseline, reservation-aware rescheduler, three stability metrics, five executed experiments, seven generated figures, and 40 passing automated tests. These implementation checks document tested behavior; the project does not claim a machine-checked theorem proof.</p></article>
+      </section>
+
+      <section class="section" id="scope">
+        <div class="section-head"><div><h2>Scope and limits</h2><p>The published results apply to the setup that was actually evaluated.</p></div><span class="section-kicker">Version 0.1.0</span></div>
+        <div class="panel inner"><div class="scope-grid"><div class="scope-item"><i>OUT</i><span>Large DAGs of 100 or more tasks were not tested.</span></div><div class="scope-item"><i>OUT</i><span>Experiments use one event at a time.</span></div><div class="scope-item"><i>OUT</i><span>Threshold-based rescheduling triggers are not implemented.</span></div><div class="scope-item"><i>OUT</i><span>Running tasks are frozen; interruption is not modeled.</span></div><div class="scope-item"><i>OUT</i><span>Real-world validation and production readiness are not claimed.</span></div><div class="scope-item"><i>NOTE</i><span>The D-010 experiment does not isolate EDF’s independent contribution to the trade-off.</span></div></div></div>
+      </section>
+
+      <section class="section" id="author">
+        <div class="section-head"><div><h2>Author and citation</h2><p>Use the following APA citation or BibTeX record for Q-Migrate v0.1.0.</p></div><span class="section-kicker">Publication</span></div>
+        <div class="author-grid">
+          <article class="panel author-card"><span class="author-mark">SB</span><div><h3>Samir Baladi</h3><p>Author of Q-Migrate. ORCID: <a href="https://orcid.org/0009-0003-8903-0029" target="_blank" rel="noopener">0009-0003-8903-0029 ↗</a></p></div></article>
+          <article class="panel citation-card"><h3>APA</h3><p>Baladi, S. (2026). <em>Q-Migrate: Dynamic Rescheduling for Quantum-Safe Data Migration under Joint Temporal and Operational Uncertainty</em> (Version 0.1.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.24949611" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.24949611</a></p><div class="citation-links"><a href="https://doi.org/10.5281/zenodo.24949611" target="_blank" rel="noopener">Zenodo DOI ↗</a><a href="https://doi.org/10.6084/m9.figshare.35249959" target="_blank" rel="noopener">Figshare ↗</a><a href="https://doi.org/10.17605/OSF.IO/65TJU" target="_blank" rel="noopener">OSF registration ↗</a></div></article>
+        </div>
+        <article class="panel citation-card" style="margin-top:10px"><h3>BibTeX</h3><pre class="bib"><code>@software{baladi2026qmigrate,
+  author    = {Baladi, Samir},
+  title     = {{Q-Migrate}: Dynamic Rescheduling for Quantum-Safe Data
+               Migration under Joint Temporal and Operational Uncertainty},
+  year      = {2026},
+  version   = {0.1.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24949611},
+  url       = {https://doi.org/10.5281/zenodo.24949611}
+}</code></pre></article>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer"><div class="wrap"><div class="footer-grid">
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="reports.html">Reports</a></li></ul></div>
+    <div class="footer-col"><h4>Repositories</h4><ul><li><a href="https://github.com/gitdeeper16/qmigrate">GitHub</a></li><li><a href="https://gitlab.com/gitdeeper16/qmigrate">GitLab</a></li><li><a href="https://gitea.com/gitdeeper16/qmigrate">Gitea</a></li><li><a href="https://codeberg.org/gitdeeper16/qmigrate">Codeberg</a></li><li><a href="https://bitbucket.org/gitdeeper16/qmigrate">Bitbucket</a></li></ul></div>
+    <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://pypi.org/project/qmigrate/">PyPI Package</a></li><li><a href="https://doi.org/10.5281/zenodo.24949611">Zenodo DOI</a></li><li><a href="https://doi.org/10.6084/m9.figshare.35249959">Figshare DOI</a></li><li><a href="https://doi.org/10.17605/OSF.IO/65TJU">OSF Preregistration</a></li><li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li></ul></div>
+  </div><p class="copyright">© 2026 Q-Migrate | Samir Baladi | CC-BY-4.0</p></div></footer>
+</body>
+</html>

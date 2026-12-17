@@ -1,0 +1,99 @@
+{
+  "name": "Q-Migrate",
+  "full_name": "Q-Migrate: Dynamic Rescheduling for Quantum-Safe Data Migration under Joint Temporal and Operational Uncertainty",
+  "version": "0.1.0",
+  "date": "2026-12-08",
+  "author": "Samir Baladi",
+  "affiliation": "Ronin Institute / Rite of Renaissance",
+  "orcid": "0009-0003-8903-0029",
+  "email": "gitdeeper@gmail.com",
+  "website": "https://qmigrate.netlify.app",
+  "github": "https://github.com/gitdeeper16/qmigrate",
+  "gitlab": "https://gitlab.com/gitdeeper16/qmigrate",
+  "gitea": "https://gitea.com/gitdeeper16/qmigrate",
+  "codeberg": "https://codeberg.org/gitdeeper16/qmigrate",
+  "bitbucket": "https://bitbucket.org/gitdeeper16/qmigrate",
+  "pypi": "https://pypi.org/project/qmigrate/",
+  "doi": "10.5281/zenodo.24949611",
+  "figshare": "10.6084/m9.figshare.35249959",
+  "osf": "10.17605/OSF.IO/65TJU",
+  "license": "MIT (code) + CC BY 4.0 (docs/paper)",
+  "status": "Research Draft v0.1.0 — 40 tests passing — Results frozen (D-011)",
+  "research_questions": 4,
+  "modules": 5,
+  "figures": 7,
+  "experiments": 5,
+  "tests": {
+    "total": 40,
+    "passing": 40
+  },
+  "key_findings": [
+    "At CAPACITY=3, dynamic rescheduling is NEUTRAL across four event configurations (D-006-R, D-007, D-008, D-009).",
+    "At CAPACITY=2, dynamic rescheduling becomes ACTIVE but produces a TRADEOFF (D-010).",
+    "D-010: pressure 4752 -> 4582, violation 3345 -> 3023, missed 6 -> 7, makespan unchanged (61).",
+    "F2 (res=2) delayed from [20,24] to [45,49]; M_final +8 -> -17.",
+    "Resource trace: no 2-unit window before t=45 (19 months used=2/2, 8 months used=1/2).",
+    "EDF's independent contribution to the D-010 tradeoff remains unisolated.",
+    "Three stability metrics (S_order, S_absolute, D_start) are kept separate.",
+    "State model keeps Z_forecast as an absolute date, separate from time passage.",
+    "Two separate risk indicators: safety-margin pressure (early warning) and feasibility violation (actual missed deadline).",
+    "Results are frozen for manuscript preparation (D-011)."
+  ],
+  "modules_list": [
+    "state_model",
+    "scheduler",
+    "rescheduler",
+    "constraints",
+    "stability",
+    "__init__"
+  ],
+  "figures_list": [
+    "Figure_01_System_Model.png",
+    "Figure_02_Architecture.png",
+    "Figure_03_Reference_DAG.png",
+    "Figure_04_Gantt_D006R.png",
+    "Figure_05_Resource_Trace_D010.png",
+    "Figure_06_Cross_Experiment.png",
+    "Figure_07_Critical_Path.png"
+  ],
+  "experiments_list": [
+    "D-006-R: C1 +4, Y orig, CAPACITY=3",
+    "D-007: B1 +4, Y orig, CAPACITY=3",
+    "D-008: C1 +4 + Z-10, Y orig, CAPACITY=3",
+    "D-009: C1 +4, Y x2, CAPACITY=3",
+    "D-010: C1 +4, Y x2, CAPACITY=2"
+  ],
+  "critical_path": ["C1", "E1", "G1", "H2", "J2"],
+  "related_works": {
+    "quantguard_part1": {
+      "doi": "10.5281/zenodo.24766430",
+      "title": "QuantGuard Part I: TLS 1.3 handshake measurements",
+      "website": "https://quantguard.netlify.app"
+    },
+    "quantguard_part2": {
+      "doi": "10.5281/zenodo.24807085",
+      "title": "QuantGuard Part II: QUIC, 0-RTT, side channels"
+    },
+    "chronocert": {
+      "doi": "10.5281/zenodo.24852108",
+      "title": "ChronoCert: Measuring Quantum Exposure of Live TLS Certificate Chains",
+      "website": "https://chronocert.netlify.app",
+      "github": "https://github.com/gitdeeper16/ChronoCert"
+    }
+  },
+  "links": {
+    "github": "https://github.com/gitdeeper16/qmigrate",
+    "gitlab": "https://gitlab.com/gitdeeper16/qmigrate",
+    "gitea": "https://gitea.com/gitdeeper16/qmigrate",
+    "codeberg": "https://codeberg.org/gitdeeper16/qmigrate",
+    "bitbucket": "https://bitbucket.org/gitdeeper16/qmigrate",
+    "pypi": "https://pypi.org/project/qmigrate/",
+    "zenodo": "https://doi.org/10.5281/zenodo.24949611",
+    "figshare": "https://doi.org/10.6084/m9.figshare.35249959",
+    "osf": "https://doi.org/10.17605/OSF.IO/65TJU"
+  },
+  "citation": {
+    "apa": "Baladi, S. (2026). Q-Migrate: Dynamic Rescheduling for Quantum-Safe Data Migration under Joint Temporal and Operational Uncertainty (Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.24949611",
+    "bibtex": "@software{baladi2026qmigrate, author = {Baladi, Samir}, title = {Q-Migrate: Dynamic Rescheduling for Quantum-Safe Data Migration under Joint Temporal and Operational Uncertainty}, year = {2026}, version = {0.1.0}, publisher = {Zenodo}, doi = {10.5281/zenodo.24949611}, url = {https://doi.org/10.5281/zenodo.24949611}}"
+  }
+}
